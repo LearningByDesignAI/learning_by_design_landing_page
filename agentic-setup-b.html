@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N28T7R3S');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Agentic Setup · Learning By Design AI</title>
+<meta name="description" content="For teams of 10 or fewer. Three 90-minute sessions, done with you: one shared brain, three working agents and one daily list. Works with any AI tool.">
+<meta name="author" content="Learning By Design AI">
+<link rel="canonical" href="https://learningbydesign.ai/agentic-setup">
+<!-- Variant B of the draft offer page (editorial, warm-paper look). Shared by link only. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16365C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Build your agentic setup, together.">
+<meta property="og:description" content="For teams of 10 or fewer. One shared brain, three working agents and one daily list, built side by side with your team.">
+<meta property="og:image" content="https://learningbydesign.ai/assets/og-image.png">
+<link rel="icon" href="/assets/logos/lxd-mark-64.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wght@0,8..144,400;0,8..144,600;0,8..144,700;1,8..144,300;1,8..144,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F8F4EA; --cream2:#F3EDE0; --mist:#EEF3F3; --card:rgba(255,255,255,.72);
+    --ink:#2E2A28; --soft:rgba(46,42,40,.72); --faint:rgba(46,42,40,.12);
+    --navy:#16365C; --blue:#1B5692; --orange:#D2702A; --orange-soft:#FBE9DA;
+    --serif:'Roboto Serif',Georgia,Cambria,'Times New Roman',serif; --sans:'Lato',-apple-system,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;overflow-x:hidden;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  p{margin:0 0 1em}
+  h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.08;color:var(--ink)}
+  em.acc{font-style:italic;font-weight:300;color:var(--orange)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+  section{position:relative;padding:110px 0}
+
+  /* dotted wave texture: a field of dots, masked to a soft wave band */
+  .waves{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .waves::before,.waves::after{content:"";position:absolute;left:-10%;right:-10%;height:520px;
+    background-image:radial-gradient(circle,rgba(210,112,42,.6) 1.15px,transparent 1.6px);background-size:9px 9px;
+    -webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 520' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='white' stop-opacity='0'/><stop offset='.25' stop-color='white' stop-opacity='.9'/><stop offset='.7' stop-color='white' stop-opacity='.55'/><stop offset='1' stop-color='white' stop-opacity='0'/></linearGradient></defs><path d='M0 300 C 200 160 380 420 600 260 S 1000 120 1200 240 L 1200 330 C 1000 230 820 470 600 360 S 200 300 0 400 Z' fill='url(%23g)'/></svg>");
+            mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 520' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='white' stop-opacity='0'/><stop offset='.25' stop-color='white' stop-opacity='.9'/><stop offset='.7' stop-color='white' stop-opacity='.55'/><stop offset='1' stop-color='white' stop-opacity='0'/></linearGradient></defs><path d='M0 300 C 200 160 380 420 600 260 S 1000 120 1200 240 L 1200 330 C 1000 230 820 470 600 360 S 200 300 0 400 Z' fill='url(%23g)'/></svg>");
+    -webkit-mask-size:100% 100%;mask-size:100% 100%;opacity:.85}
+  .waves::before{top:6%}
+  .waves::after{top:46%;transform:scaleX(-1) rotate(-4deg);opacity:.5}
+  .waves.blue::before,.waves.blue::after{background-image:radial-gradient(circle,rgba(27,86,146,.35) 1.05px,transparent 1.5px)}
+  section>.wrap{position:relative;z-index:1}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(248,244,234,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--faint)}
+  .nav{display:flex;align-items:center;height:70px;gap:24px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:18px;color:var(--navy)}
+  .brand img{width:32px;height:32px;border-radius:7px}
+  .links{margin-left:auto;display:flex;align-items:center;gap:6px}
+  .links a{text-decoration:none;font-size:15px;color:var(--soft);padding:4px 8px}
+  .links a:hover{color:var(--ink)}
+  .links .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .links .cta{margin-left:14px;background:var(--navy);color:#fff;border-radius:999px;padding:9px 18px}
+  .links .cta:hover{color:#fff;background:var(--blue)}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 26px;font-size:16px;font-weight:700;
+    text-decoration:none;transition:transform .15s ease,background .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.solid{background:var(--navy);color:#fff}
+  .btn.solid:hover{background:var(--blue)}
+  .btn.line{border:1.5px solid var(--navy);color:var(--navy);background:transparent}
+  .btn.white{background:#fff;color:var(--navy)}
+  .btn.glass{background:rgba(255,255,255,.14);color:#fff}
+  .btn .ar{font-size:18px;line-height:1}
+
+  .pill{display:inline-block;border:1.5px solid var(--blue);color:var(--blue);border-radius:999px;padding:7px 18px;
+    font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+  .kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:700}
+  .spark{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--orange);font-size:26px;margin:0 auto}
+  .spark::before,.spark::after{content:"";width:70px;height:1px;background:rgba(210,112,42,.45)}
+
+  /* hero */
+  .hero{text-align:center;padding:96px 0 110px;background:linear-gradient(180deg,#FBF8F1 0%,var(--cream) 100%)}
+  .hero h1{font-size:clamp(46px,7vw,84px);font-weight:600;margin-top:28px;letter-spacing:-.01em}
+  .hero h1 em.acc{display:block}
+  .hero .sub{font-weight:300;font-size:clamp(24px,3vw,40px);line-height:1.35;max-width:24ch;margin:30px auto 0;color:var(--ink)}
+  .hero .body{max-width:60ch;margin:28px auto 0;color:var(--soft);font-size:18px}
+  .hero .body b{color:var(--ink)}
+  .hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .hero .facts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 28px;margin-top:40px;font-size:14.5px;color:var(--soft)}
+  .hero .facts span::before{content:"\2726";color:var(--orange);margin-right:8px}
+
+  /* section heads */
+  .head{max-width:760px}
+  .head.center{margin:0 auto;text-align:center}
+  .head h2{font-size:clamp(36px,5vw,62px);font-weight:700;margin-top:14px;letter-spacing:-.01em}
+  .head .intro{font-size:19px;color:var(--soft);margin-top:20px}
+
+  /* beliefs */
+  .beliefs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px}
+  .belief{background:var(--card);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:34px 34px 30px;
+    box-shadow:0 30px 60px -50px rgba(46,42,40,.45);position:relative;backdrop-filter:blur(2px)}
+  .belief .kicker{font-size:12px}
+  .belief h3{font-size:clamp(30px,3.4vw,44px);font-weight:700;margin:14px 0 18px}
+  .belief p{color:var(--soft)}
+  .belief p.lead{color:var(--ink)}
+  .belief .q{font-style:italic;font-weight:700;color:var(--ink)}
+  .belief .ghost{position:absolute;top:26px;right:28px;font-size:44px;opacity:.16}
+
+  /* operating system: big text left, layered cards right */
+  .os{background:var(--mist)}
+  .os-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .os-grid .big{font-size:clamp(22px,2.4vw,30px);font-weight:300;line-height:1.5;color:var(--ink);margin-top:26px}
+  .os-grid .small{font-size:17px;color:var(--soft);margin-top:20px}
+  .signals{margin-top:28px;display:grid;gap:18px}
+  .signal{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start}
+  .signal .badge{width:52px;height:52px;border-radius:50%;background:#fff;border:1px solid var(--faint);display:grid;place-items:center;
+    font-family:var(--serif);font-weight:700;font-size:17px;color:var(--blue)}
+  .signal b{display:block;font-size:16.5px}
+  .signal span{font-size:15px;color:var(--soft)}
+  .layers{display:grid;gap:16px}
+  .layer{background:#fff;border-radius:24px;padding:24px 26px;border-left:4px solid var(--orange);box-shadow:0 26px 50px -44px rgba(22,54,92,.55)}
+  .layer .step{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:700}
+  .layer h3{font-size:clamp(24px,2.4vw,30px);font-weight:700;margin:6px 0 8px}
+  .layer p{font-size:15.5px;color:var(--soft);margin:0}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .tag{font-size:12.5px;background:#F3F1EC;color:var(--soft);border-radius:7px;padding:4px 9px}
+  .layer.brain{border-left-color:var(--navy);background:linear-gradient(135deg,#fff 0%,#F1F5FA 100%)}
+  .layer.brain .step{color:var(--navy)}
+  .loopnote{margin-top:6px;text-align:center;font-family:var(--serif);font-style:italic;font-weight:300;font-size:18px;color:var(--orange)}
+
+  /* sessions */
+  .sessions{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+  .sess{background:var(--card);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:30px;box-shadow:0 30px 60px -50px rgba(46,42,40,.45);display:flex;flex-direction:column}
+  .sess .hd{display:flex;align-items:flex-start;gap:14px}
+  .sess .n{flex:none;width:30px;height:30px;border-radius:9px;background:#E3ECF5;color:var(--blue);font-weight:700;font-size:14px;display:grid;place-items:center;margin-top:10px}
+  .sess h3{font-size:clamp(28px,2.8vw,38px);font-weight:700}
+  .sess .who{display:inline-block;margin:16px 0 12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--orange)}
+  .sess p{color:var(--soft);font-size:16px}
+  .sess ul{margin:0 0 20px;padding:0;list-style:none;font-size:15.5px}
+  .sess li{padding:7px 0;border-top:1px solid var(--faint)}
+  .sess li::before{content:"\2726";color:var(--orange);margin-right:10px;font-size:12px}
+  .drive{margin-top:auto;display:flex;gap:4px}
+  .drive i{flex:1;height:6px;border-radius:99px;background:#E2E6EC}
+  .drive i.on{background:var(--navy)}
+  .drive i.you{background:var(--orange)}
+  .drive-k{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft);margin-top:6px}
+  .around{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+  .around div{border:1.5px dashed rgba(27,86,146,.3);border-radius:22px;padding:22px 26px;color:var(--soft);font-size:16px}
+  .around b{display:block;font-family:var(--serif);font-size:21px;color:var(--ink);margin-bottom:6px}
+
+  /* agent menu */
+  .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+  .item{background:#fff;border-radius:22px;padding:24px;border:1px solid var(--faint)}
+  .item h3{font-size:24px;font-weight:600}
+  .item p{font-size:15.5px;color:var(--soft);margin:8px 0 12px}
+  .item .tag{background:var(--orange-soft);color:#8A4517}
+
+  /* proof */
+  .proof{background:var(--cream2)}
+  .proof-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .quote{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.8vw,36px);line-height:1.38;margin:22px 0 0}
+  .quote em{font-weight:400;color:var(--orange)}
+  .cite{margin-top:18px;font-size:15px;color:var(--soft)}
+  .cite b{color:var(--ink)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .stat{background:#fff;border-radius:22px;padding:24px;border:1px solid var(--faint)}
+  .stat .v{font-family:var(--serif);font-weight:700;font-size:54px;line-height:1;color:var(--navy)}
+  .stat .v.o{color:var(--orange)}
+  .stat p{margin:10px 0 0;font-size:15px;color:var(--soft)}
+  .agnostic{margin-top:60px;text-align:center}
+  .agnostic h3{font-size:clamp(26px,2.6vw,34px);font-weight:600}
+  .agnostic .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+  .agnostic .row span{background:#fff;border:1px solid var(--faint);border-radius:999px;padding:8px 16px;font-size:15px}
+  .agnostic .row span.b{background:#E9F0F7;border-color:transparent;color:var(--navy)}
+  .agnostic p{color:var(--soft);margin:18px auto 0;max-width:58ch}
+
+  /* investment */
+  .invest{display:grid;grid-template-columns:1fr 430px;gap:56px;align-items:start;margin-top:56px}
+  .leave{margin:0;padding:0;list-style:none;counter-reset:l}
+  .leave li{display:grid;grid-template-columns:60px 1fr;gap:10px;padding:20px 0;border-top:1px solid var(--faint)}
+  .leave li::before{counter-increment:l;content:counter(l,decimal-leading-zero);font-family:var(--serif);font-style:italic;font-weight:300;font-size:30px;color:var(--orange);line-height:1}
+  .leave b{display:block;font-family:var(--serif);font-size:22px;font-weight:600}
+  .leave span{color:var(--soft);font-size:16px}
+  .math{margin-top:26px;font-family:var(--serif);font-weight:300;font-size:21px;line-height:1.5}
+  .math em{font-weight:400;color:var(--orange)}
+  .card-price{background:linear-gradient(160deg,#1A3E68 0%,#122C4B 100%);border-radius:30px;padding:36px;color:rgba(255,255,255,.8);position:sticky;top:96px;overflow:hidden}
+  .card-price::after{content:"";position:absolute;right:-80px;bottom:-80px;width:260px;height:260px;border-radius:50%;
+    background-image:radial-gradient(circle,rgba(255,255,255,.22) 1px,transparent 1.5px);background-size:9px 9px;opacity:.6}
+  .card-price .kicker{color:#F3B184}
+  .card-price .amt{font-family:var(--serif);font-weight:600;color:#fff;font-size:68px;line-height:1;margin-top:14px}
+  .card-price .per{margin-top:8px}
+  .card-price ul{list-style:none;padding:0;margin:22px 0 0;position:relative;z-index:1}
+  .card-price li{padding:9px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15.5px}
+  .card-price li::before{content:"\2726";color:#F3B184;margin-right:10px;font-size:12px}
+  .card-price .found{margin-top:18px;border-radius:16px;padding:14px 16px;background:rgba(243,177,132,.14);color:#fff;font-size:15px;position:relative;z-index:1}
+  .card-price .btn{margin-top:20px;width:100%;justify-content:center;position:relative;z-index:1}
+  .card-price .addon{margin:16px 0 0;font-size:14px;position:relative;z-index:1}
+  .card-price .addon b{color:#fff}
+
+  /* fit + faq */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:50px}
+  .panel{background:var(--card);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:30px;box-shadow:0 30px 60px -50px rgba(46,42,40,.45)}
+  .panel h3{font-size:30px;font-weight:700;margin-bottom:12px}
+  .panel ul{margin:0;padding:0;list-style:none}
+  .panel li{padding:10px 0;border-top:1px solid var(--faint);color:var(--soft)}
+  .panel.yes li::before{content:"\2726";color:var(--orange);margin-right:10px;font-size:12px}
+  .panel.no li::before{content:"\00D7";color:var(--blue);margin-right:10px;font-weight:700}
+  .panel a{color:var(--blue);font-weight:700}
+  .faq{max-width:860px;margin:50px auto 0}
+  .faq details{border-top:1px solid var(--faint);padding:22px 0}
+  .faq details:last-child{border-bottom:1px solid var(--faint)}
+  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-family:var(--serif);font-weight:600;font-size:23px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"\2726";color:var(--orange);font-size:16px;transition:transform .2s ease}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq p{margin:12px 0 0;color:var(--soft)}
+
+  /* team */
+  .team{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:50px}
+  .person{display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:start}
+  .person img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 14px 30px -18px rgba(46,42,40,.6)}
+  .person h3{font-size:26px;font-weight:600}
+  .person .role{font-family:var(--serif);font-style:italic;font-weight:300;color:var(--orange);font-size:18px;margin:2px 0 8px}
+  .person p{color:var(--soft);font-size:16px;margin:0}
+  .person a{display:inline-block;margin-top:8px;font-size:14.5px;font-weight:700;color:var(--blue)}
+
+  /* closing card */
+  .closing{padding:40px 0 120px}
+  .closer{background:linear-gradient(160deg,#1A3E68 0%,#122C4B 100%);border-radius:36px;padding:80px 40px;text-align:center;color:rgba(255,255,255,.82);
+    max-width:960px;margin:0 auto;position:relative;overflow:hidden}
+  .closer::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;
+    background-image:radial-gradient(circle,rgba(255,255,255,.16) 1px,transparent 1.5px);background-size:10px 10px;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 100%,#000 0%,transparent 60%);mask-image:radial-gradient(ellipse at 50% 100%,#000 0%,transparent 60%)}
+  .closer h2{color:#fff;font-size:clamp(36px,4.6vw,58px);font-weight:700;position:relative}
+  .closer h2 em{font-weight:300;font-style:italic;color:#F3B184}
+  .closer p{font-size:clamp(19px,2vw,24px);font-weight:300;max-width:34ch;margin:24px auto 0;position:relative;line-height:1.5}
+  .closer .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px;position:relative}
+
+  footer{border-top:1px solid var(--faint);padding:56px 0 40px;text-align:center;background:#FBF9F4}
+  footer .spark{margin-bottom:22px}
+  footer .tagline{font-family:var(--serif);font-style:italic;font-weight:300;font-size:19px;color:var(--soft)}
+  footer .fl{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:14.5px}
+  footer .fl a{text-decoration:none;color:var(--soft)}
+  footer small{display:block;margin-top:22px;color:var(--soft);font-size:13px}
+
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .js .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:980px){
+    .os-grid,.proof-grid,.invest{grid-template-columns:1fr}
+    .card-price{position:static}
+    .sessions,.menu{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:760px){
+    section{padding:80px 0}
+    .links a:not(.cta),.links .dot{display:none}
+    .brand{font-size:16px;white-space:nowrap}
+    .links .cta{white-space:nowrap;padding:8px 14px;margin-left:0}
+    .hero h1{font-size:44px}
+    .beliefs,.sessions,.menu,.around,.two,.team,.stats{grid-template-columns:1fr}
+    .wrap{padding:0 20px}
+    .closer{padding:56px 24px;border-radius:28px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .js .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script>document.documentElement.className+=' js'</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N28T7R3S"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/assets/logos/lxd-mark.png" alt="" width="32" height="32"> Learning By Design</a>
+    <nav class="links" aria-label="Page">
+      <a href="#system">The system</a><span class="dot"></span>
+      <a href="#sessions">Sessions</a><span class="dot"></span>
+      <a href="#invest">Investment</a><span class="dot"></span>
+      <a href="#faq">FAQ</a>
+      <a class="cta" href="https://cal.com/davidfu/30min" data-cta="agentic-b-nav">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="waves" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="pill">Small teams · Done with you</span>
+    <h1>Build Your <em class="acc">Agentic Setup</em></h1>
+    <p class="sub">Three agents. Three sessions. One brain your team owns.</p>
+    <p class="body">For teams of 10 or fewer. In three 90-minute working sessions, we build the operating system under the hood with you: <b>a shared brain that knows your business</b>, three agents that do real work every week, and one daily list where everything they make lands. We lead the first, we build the second together, and your team leads the third.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://cal.com/davidfu/30min" data-cta="agentic-b-hero">Book a fit call <span class="ar">&rsaquo;</span></a>
+      <a class="btn line" href="#system">See the system</a>
+    </div>
+    <div class="facts"><span>3 × 90-minute sessions</span><span>Any AI tool</span><span>You own every file</span><span>30 days of support</span></div>
+  </div>
+</section>
+
+<div class="spark" aria-hidden="true">&#10022;</div>
+
+<!-- BELIEFS -->
+<section id="beliefs" style="padding-top:80px">
+  <div class="waves" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="head center reveal">
+      <h2>Two things we learned building our own</h2>
+      <p class="intro">Not theory. Lessons from running our company on agents every day, and from the brains we build for clients.</p>
+    </div>
+    <div class="beliefs">
+      <article class="belief reveal">
+        <span class="ghost" aria-hidden="true">🧠</span>
+        <div class="kicker">Lesson one</div>
+        <h3>Agents Are Only as Good as the Brain</h3>
+        <p class="lead">An agent that doesn't know your clients, your voice or your past decisions writes generic work. You fix it by hand, and soon you stop using it.</p>
+        <p>So the first thing we build is not an agent. It is <span class="q">one shared memory for your team</span>, in plain files you own. Every agent reads from it, and every edit you make teaches it.</p>
+      </article>
+      <article class="belief reveal">
+        <span class="ghost" aria-hidden="true">✅</span>
+        <div class="kicker">Lesson two</div>
+        <h3>The Bottleneck Becomes You</h3>
+        <p class="lead">David runs his own work on 18 scheduled agents. Once he passed a dozen, <span class="q">about 78% of what they made expired unread.</span> The agents were fine. The review was the problem.</p>
+        <p>That is why every setup we build has one daily list where all the work lands, and why we add agents one at a time, never three at once.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- THE SYSTEM -->
+<section class="os" id="system">
+  <div class="waves blue" aria-hidden="true"></div>
+  <div class="wrap os-grid">
+    <div class="reveal">
+      <div class="kicker">Under the hood</div>
+      <div class="head"><h2>A Small Operating System</h2></div>
+      <p class="big">Five simple parts that work as one loop. What happens in your business goes in, the brain remembers it, agents do the work, it lands on one list, and your team acts.</p>
+      <p class="small">No code to maintain and no new platform to learn. It runs on the AI tools and storage you already have.</p>
+      <div class="signals">
+        <div class="signal"><div class="badge">1</div><div><b>One agent at a time</b><span>Built, watched for two weeks on real work, fixed, then the next.</span></div></div>
+        <div class="signal"><div class="badge">✓</div><div><b>A person approves</b><span>Agents draft. Nothing goes to a client without a yes.</span></div></div>
+        <div class="signal"><div class="badge">♥</div><div><b>The check-up</b><span>A watchdog that tells you when an agent stops running.</span></div></div>
+      </div>
+    </div>
+    <div class="layers">
+      <div class="layer reveal"><div class="step">1 · What goes in</div><h3>Meetings, Email, Docs</h3><p>Call notes, the documents you already write and the inbox you already have, captured every night.</p><div class="tags"><span class="tag">Automatic</span><span class="tag">Nightly</span></div></div>
+      <div class="layer brain reveal"><div class="step">2 · The brain</div><h3>Your Team's Memory</h3><p>Clients, voice, process and decisions in plain text. The one place every agent reads from.</p><div class="tags"><span class="tag">Plain files you own</span><span class="tag">Any AI tool</span></div></div>
+      <div class="layer reveal"><div class="step">3 · The agents</div><h3>Three Helpers, One Job Each</h3><p>On a schedule, they draft the follow-up, the brief or the report.</p><div class="tags"><span class="tag">We lead one</span><span class="tag">We build one together</span><span class="tag">You lead one</span></div></div>
+      <div class="layer reveal"><div class="step">4 · The daily list</div><h3>Everything, One Place</h3><p>Each morning: what to act on, what to read and what to skip. Not another inbox.</p><div class="tags"><span class="tag">Every 7 AM</span></div></div>
+      <div class="layer reveal" style="border-left-color:var(--blue)"><div class="step" style="color:var(--blue)">5 · Your team</div><h3>Act, Edit, Send</h3><p>You stay in charge, and every edit makes next week's work better.</p></div>
+      <p class="loopnote">and your edits flow back into the brain &#8635;</p>
+    </div>
+  </div>
+</section>
+
+<!-- SESSIONS -->
+<section id="sessions">
+  <div class="waves" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="head center reveal">
+      <div class="kicker">Player-coach</div>
+      <h2>Three Sessions, <em class="acc">Handing Over the Keys</em></h2>
+      <p class="intro">90 minutes each, live with your team, two weeks apart so every agent runs on real work before the next one starts. Between sessions, we do the heavy lifting.</p>
+    </div>
+    <div class="sessions">
+      <article class="sess reveal">
+        <div class="hd"><span class="n">1</span><h3>We Lead</h3></div>
+        <span class="who">Week 1 · your brain and agent 1</span>
+        <p>We build live while your team watches, asks and steers.</p>
+        <ul><li>Team brain set up from your docs</li><li>Agent 1 built, start to finish</li><li>Running before the call ends</li></ul>
+        <div class="drive" aria-label="Who drives: mostly us"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="you"></i></div>
+        <div class="drive-k"><span>Us</span><span>You</span></div>
+      </article>
+      <article class="sess reveal">
+        <div class="hd"><span class="n">2</span><h3>Together</h3></div>
+        <span class="who">Week 3 · agent 2 and the daily list</span>
+        <p>Your champion drives and we pair. Then we tune agent 1 from two weeks of real runs.</p>
+        <ul><li>Agent 2 built side by side</li><li>Daily list turned on</li><li>Agent 1 fixed where it missed</li></ul>
+        <div class="drive" aria-label="Who drives: half and half"><i class="on"></i><i class="on"></i><i class="on" style="background:linear-gradient(90deg,var(--navy) 50%,var(--orange) 50%)"></i><i class="you"></i><i class="you"></i></div>
+        <div class="drive-k"><span>Us</span><span>You</span></div>
+      </article>
+      <article class="sess reveal">
+        <div class="hd"><span class="n">3</span><h3>You Lead</h3></div>
+        <span class="who">Week 5 · agent 3, built by you</span>
+        <p>Your team builds it. We coach from the side and step in only when asked.</p>
+        <ul><li>Agent 3 built by your team</li><li>The check-up turned on</li><li>Agent 4 picked and planned</li></ul>
+        <div class="drive" aria-label="Who drives: mostly you"><i class="on"></i><i class="you"></i><i class="you"></i><i class="you"></i><i class="you"></i></div>
+        <div class="drive-k"><span>Us</span><span>You</span></div>
+      </article>
+    </div>
+    <div class="around">
+      <div class="reveal"><b>Before: the setup map</b>A 45-minute kickoff and a short survey. We study your week and your tools, pick the three agents that give back the most time, and set up the brain's skeleton before we meet.</div>
+      <div class="reveal"><b>After: 30 days of support</b>Message us when something breaks or an agent drifts. A 30-minute check-in on day 30 to see what is running, what is used and what to build next.</div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENT MENU -->
+<section style="background:#FBF9F4;padding-top:90px">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker">Pick your three</div>
+      <h2>Agents for the Work You Keep Putting Off</h2>
+      <p class="intro">We choose yours in the setup map, based on where your team's hours really go. These are the ones small teams pick most.</p>
+    </div>
+    <div class="menu">
+      <div class="item reveal"><h3>Meeting Follow-up</h3><p>The email, the action items and the CRM note, drafted after every call.</p><span class="tag">After each meeting</span></div>
+      <div class="item reveal"><h3>Morning Brief</h3><p>Today's top five, who to get back to and what changed overnight.</p><span class="tag">Every morning</span></div>
+      <div class="item reveal"><h3>Inbox Triage</h3><p>Sorts what needs you from what doesn't, and drafts the rest in your voice.</p><span class="tag">Twice a day</span></div>
+      <div class="item reveal"><h3>Weekly Report</h3><p>Numbers and notes from your tools, turned into the update people expect.</p><span class="tag">Every Friday</span></div>
+      <div class="item reveal"><h3>First Drafts</h3><p>Proposals, posts and briefs that already sound like you.</p><span class="tag">On request</span></div>
+      <div class="item reveal"><h3>Prospect Research</h3><p>Who they are, what they care about and what to ask, before each call.</p><span class="tag">Before each call</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="proof">
+  <div class="waves" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="proof-grid">
+      <div class="reveal">
+        <div class="kicker">We run on this ourselves</div>
+        <p class="quote">"Once I had a dozen agents, they were no longer the bottleneck. <em>I was.</em> Now every setup we build starts with one daily list, and adds one agent at a time."</p>
+        <p class="cite"><b>David Fu</b>, Cofounder and CEO, on his own setup</p>
+      </div>
+      <div class="stats">
+        <div class="stat reveal"><div class="v">18</div><p>agents running on a schedule in David's own setup</p></div>
+        <div class="stat reveal"><div class="v o">1</div><p>daily list they all feed, rebuilt at 7 AM</p></div>
+        <div class="stat reveal"><div class="v">8</div><p>source systems in one brain at Locust Walk</p></div>
+        <div class="stat reveal"><div class="v o">58</div><p>skills on top of it, used in plain language</p></div>
+      </div>
+    </div>
+    <div class="agnostic reveal">
+      <h3>Works with the AI you <em class="acc">already use</em></h3>
+      <div class="row"><span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Microsoft Copilot</span><span class="b">Google Drive</span><span class="b">SharePoint</span><span class="b">Notion</span><span class="b">GitHub</span></div>
+      <p>Your brain is plain text in a place you already own. Switch AI tools next year, and your brain comes with you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTMENT -->
+<section id="invest">
+  <div class="waves" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker">What you leave with</div>
+      <h2>A Setup Your Team Owns</h2>
+    </div>
+    <div class="invest">
+      <div>
+        <ol class="leave">
+          <li class="reveal"><div><b>Your team brain</b><span>One shared memory of clients, voice, process and decisions, in files you own.</span></div></li>
+          <li class="reveal"><div><b>Three working agents</b><span>Running on a schedule, each with a named owner and a clear job.</span></div></li>
+          <li class="reveal"><div><b>One daily list</b><span>Where all the work lands, sorted into act, read or skip.</span></div></li>
+          <li class="reveal"><div><b>The check-up</b><span>So you know when an agent stops, before a client does.</span></div></li>
+          <li class="reveal"><div><b>A playbook for agent 4</b><span>Recordings, plain-language build steps and your next agent already planned.</span></div></li>
+        </ol>
+        <p class="math reveal">If each agent gives back three hours a week, that is about <em>450 hours a year</em>, roughly a part-time hire's worth of work, for a one-time fee.</p>
+      </div>
+      <aside class="card-price reveal" aria-label="Investment">
+        <div class="kicker">Build Your Agentic Setup</div>
+        <div class="amt">$12,500</div>
+        <div class="per">One fixed fee · teams of up to 10</div>
+        <ul>
+          <li>Setup map and 45-minute kickoff</li>
+          <li>Three 90-minute live sessions</li>
+          <li>Build work between sessions</li>
+          <li>Brain, 3 agents, daily list, check-up</li>
+          <li>Recordings and playbook</li>
+          <li>30 days of support and a check-in</li>
+        </ul>
+        <div class="found"><b>Founding rate: $10,000</b> for our first three teams, in exchange for a short case study.</div>
+        <a class="btn white" href="https://cal.com/davidfu/30min" data-cta="agentic-b-price">Book a fit call <span class="ar">&rarr;</span></a>
+        <p class="addon">Optional after day 30: <b>Keep it running</b>, a monthly tune-up and health check, $1,500 a month. Cancel anytime.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FIT -->
+<section style="background:var(--mist)">
+  <div class="waves blue" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="head center reveal"><h2>Is This <em class="acc">for You?</em></h2></div>
+    <div class="two">
+      <div class="panel yes reveal">
+        <h3>A great fit if</h3>
+        <ul>
+          <li>You lead a team of 10 or fewer</li>
+          <li>Your team already uses an AI tool, even a little</li>
+          <li>The same tasks eat hours every week</li>
+          <li>You want your team to learn to build</li>
+          <li>One person can own the setup after we leave</li>
+        </ul>
+      </div>
+      <div class="panel no reveal">
+        <h3>Not the right fit if</h3>
+        <ul>
+          <li>You want it built for you with no team time</li>
+          <li>You need deep custom software or integrations</li>
+          <li>Nobody can give it 90 minutes every two weeks</li>
+          <li>You are more than 10 people: see our <a href="/">3-month offer</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="head center reveal"><div class="kicker">Questions</div><h2>What People Ask First</h2></div>
+    <div class="faq">
+      <details open><summary>Which AI tool do we need?</summary><p>The one you already pay for: Claude, ChatGPT, Gemini or Microsoft Copilot. The brain is plain text in Google Drive, SharePoint, Notion or GitHub, so it moves with you if you switch.</p></details>
+      <details><summary>Do we need an engineer?</summary><p>No. If someone on your team can write a clear email, they can build an agent by session 3. That is the point of the player-coach format.</p></details>
+      <details><summary>What is an "agent," in plain words?</summary><p>A helper with one job that runs on its own schedule. It reads your brain, does the work, and puts a draft on your daily list. A person still approves anything that goes out.</p></details>
+      <details><summary>What about our data?</summary><p>Everything lives in your accounts, under your logins. We don't keep copies. Agents get the smallest access that does the job, and we set it up with you on the call.</p></details>
+      <details><summary>What does it cost to run?</summary><p>Most small teams run it on the AI subscriptions they already have. We show you what each agent costs to run, so there are no surprises.</p></details>
+      <details><summary>What if an agent isn't working by the end of its session?</summary><p>We finish it with you before the next session, at no extra cost. You leave with three running agents.</p></details>
+      <details><summary>What happens after the 30 days?</summary><p>Your team owns the setup and the playbook for agent 4. If you want us close, the optional monthly tune-up keeps it healthy and adds one improvement a month.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section style="background:#FBF9F4;padding:90px 0">
+  <div class="wrap">
+    <div class="head center reveal"><h2>Two Cofounders on <em class="acc">Every Session</em></h2></div>
+    <div class="team">
+      <div class="person reveal">
+        <img src="/assets/team/david.jpg" alt="David Fu" loading="lazy">
+        <div><h3>David Fu</h3><div class="role">Cofounder and CEO · the coach</div><p>Runs his own work on 18 agents and one brain. Upskilled leaders at JPMorgan and PNC; adjunct at Penn GSE.</p><a href="https://www.linkedin.com/in/davidthefu/" target="_blank" rel="noopener">LinkedIn &rarr;</a></div>
+      </div>
+      <div class="person reveal">
+        <img src="/assets/team/vedansh.jpg" alt="Vedansh Garg" loading="lazy">
+        <div><h3>Vedansh Garg</h3><div class="role">Cofounder and CTO · the builder</div><p>Ships AI-native products end to end, including the governed brain behind Locust Walk's 58 skills.</p><a href="https://www.linkedin.com/in/vedanshgarg/" target="_blank" rel="noopener">LinkedIn &rarr;</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="wrap">
+    <div class="closer reveal">
+      <h2>Stop Using AI.<br><em>Have It Work for You.</em></h2>
+      <p>In 30 minutes we'll look at your week and tell you which three agents we'd build first, and whether this is the right fit.</p>
+      <div class="ctas">
+        <a class="btn white" href="https://cal.com/davidfu/30min" data-cta="agentic-b-final">Book a fit call <span class="ar">&rarr;</span></a>
+        <a class="btn glass" href="#system">See the system again</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="spark" aria-hidden="true">&#10022;</div>
+  <div class="tagline">Build human agency to unlock AI capability.</div>
+  <div class="fl"><a href="/">Home</a><a href="http://linkedin.com/company/learningxdesign">LinkedIn</a><a href="https://learningbydesign.substack.com">Substack</a><a href="https://cal.com/davidfu/30min">Book a call</a></div>
+  <small>&copy; 2026 Learning By Design AI</small>
+</footer>
+
+<script>
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
