@@ -67,7 +67,7 @@
         {who:'Founder', q:'Prototype a team dashboard for enterprise buyers, in our design system.', s:[0,1,3], m:[0,1,2], o:0},
         {who:'Sales lead', q:'Set up a demo for Thursday\'s buyer, with sample data from their industry.', s:[0,1,3], m:[1,2], o:1},
         {who:'Product lead', q:'Turn this month\'s feedback into three roadmap bets.', s:[2,3,4], m:[0], o:2}],
-      proof:'<b>100 School</b> went from a consumer brand to B2B: <b>$1M+ pipeline</b> and <b>$150K closed</b>, with buyers like BCG, Vanta and Ocado Retail.',
+      proof:'<b>100 School</b> went from a consumer brand to B2B: from $0 to <b>$1M+ in pipeline</b> and <b>$200K+ closed</b>, with buyers like BCG, Vanta and Ocado Retail.',
       more:{href:'/b2b#full-story', t:'Read the case study &rarr;'} }
   };
   var AKEYS=['know','gtm','proto'];
@@ -213,7 +213,7 @@
   var PROOF=[
     {a:'know', ico:'brain', name:'Locust Walk', big:'58 skills', lbl:'On 8 data systems', p:'A global life science investment bank. Analysts ask in plain English and get answers with sources.', scrawl:'one governed brain', mark:'under'},
     {a:'gtm', ico:'mailwing', big:'~1 a week', lbl:'ICP meetings, no salesperson', p:'A <b>~$1.5M ARR</b> company. One outbound agent, 1,000+ emails a week.', scrawl:'every batch approved by a person', mark:'circle'},
-    {a:'proto', ico:'window', name:'100 School', big:'$1M+', lbl:'B2B pipeline · $150K closed', p:'A 20,000-learner consumer brand went B2B. Buyers include <b>BCG, Vanta and Ocado Retail</b>.', scrawl:'from a consumer product', mark:'circle'},
+    {a:'proto', ico:'window', name:'100 School', big:'$0 &rarr; $1M+', lbl:'B2B pipeline · $200K+ closed', p:'A 20,000-learner consumer brand went B2B. Buyers include <b>BCG, Vanta and Ocado Retail</b>.', scrawl:'from a consumer product', mark:'circle'},
     {a:'gtm', ico:'ads', name:'Roo', big:'500+', lbl:'Ads, live in two weeks', p:'An ads agent for the VP of Marketing at a vet talent marketplace, posting to Facebook and Instagram to the team\'s parameters.', scrawl:'nothing ships unapproved', mark:'under'},
     {a:'gtm', ico:'growth', big:'$300K &rarr; $1.5M', lbl:'On track · one year', p:'A growth-stage company. <b>2 to 3x</b> impact at the year\'s biggest industry conference, then a strategic distribution partner.', scrawl:'5x, if it holds', mark:'under'},
     {a:'proto', ico:'flow', name:'ReachAll AI', big:'Under 300ms', lbl:'Voice AI latency · 3x lower cost', p:'Built from zero by Vedansh, at 99.99% uptime. <b>Acquired by IKEA\'s parent company.</b>', scrawl:'most answer in 700ms+', mark:'under'},
