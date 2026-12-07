@@ -38,13 +38,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/lxd.css">
+<link rel="stylesheet" href="/css/brain.css">
 <style>
   /* ---- page-specific: portfolio ---- */
   .hero{padding-bottom:40px}
   .scorecard li b{font-family:var(--display);font-weight:700;font-size:24px;white-space:nowrap}
   .scorecard li span{white-space:normal;text-align:right;line-height:1.35;max-width:170px}
 
-  /* featured build: the Locust Walk brain, drawn to its true counts */
+  /* featured: one brain, three kinds of work (css/brain.css + js/brain.js, dark theme) */
   .feature{padding:0 0 72px}
   .brainbox{background:var(--ink);color:#c3cdda;border-radius:18px;padding:26px 28px 22px;
     box-shadow:0 18px 40px -28px rgba(8,24,40,.6)}
@@ -52,13 +53,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .brainbox .eyebrow{color:var(--gold)}
   .brainbox h2{color:#fff;font-size:clamp(22px,2.6vw,28px);margin-top:8px;max-width:26ch}
   .brainbox .scale{font-size:13.5px;margin:0}
-  .fig{position:relative;height:360px;margin-top:18px}
-  .fig svg{position:absolute;inset:0;width:100%;height:100%}
-  .fig text{font:600 13.5px var(--display)}
-  .brainbox .cap{font-size:14.5px;margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);max-width:none}
-  .brainbox .cap b{color:#fff}
-  .brainbox .cap a{color:var(--gold);font-family:var(--display);font-weight:600;text-decoration:none;white-space:nowrap}
-  .brainbox .cap a:hover{text-decoration:underline}
+  .brainbox .b-areas{margin-top:22px}
+  .brainbox .b-title{color:#fff}
 
   /* systems in production */
   .builds{list-style:none;margin:34px 0 0;padding:0;background:#fff;border:1px solid var(--line);border-radius:16px}
@@ -113,7 +109,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .two{grid-template-columns:1fr}
   }
   @media(max-width:640px){
-    .fig{height:540px}
     .brainbox{padding:22px 18px 18px}
   }
   @media(max-width:560px){
@@ -130,6 +125,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/js/brain.js"></script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N28T7R3S"
@@ -184,19 +180,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- ======= FEATURED: LOCUST WALK ======= -->
-<section class="feature" aria-label="Featured build: Locust Walk">
+<!-- ======= FEATURED: ONE BRAIN, THREE KINDS OF WORK ======= -->
+<section class="feature" aria-label="Featured: one brain, three kinds of work">
   <div class="wrap">
     <div class="brainbox reveal">
       <div class="top">
         <div>
-          <div class="eyebrow">Featured · Locust Walk</div>
-          <h2>The governed AI brain a global life science investment bank runs on.</h2>
+          <div class="eyebrow">Featured · the brain behind every build</div>
+          <h2>One brain. Three kinds of work.</h2>
         </div>
-        <p class="scale">Drawn to scale: every system and skill is one mark.</p>
+        <p class="scale">Pick an area and send it a request.</p>
       </div>
-      <div class="fig" id="brain" role="img" aria-label="Diagram: 8 data systems feed one governed brain, which runs 58 AI skills that answer analysts' plain-English questions about comparables, deal prep and pipeline."></div>
-      <p class="cap"><b>8 data systems</b> behind one brain, <b>58 AI skills</b> on top. Analysts pull comparables, deal prep and pipeline by asking in plain English. <a href="/assets/pdfs/lxd-ai-capability-loop.pdf">See it on the loop (PDF) &rarr;</a></p>
+      <div class="lbrain" data-brain data-dark></div>
     </div>
   </div>
 </section>
@@ -401,76 +396,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   },{threshold:.12});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 
-  /* Locust Walk brain: 8 systems -> hub -> 58 skills -> 3 outputs. Redrawn to fit its box. */
-  (function(){
-    var s=document.getElementById('brain');
-    if(!s||!window.ResizeObserver) return;
-    var GOLD='#FAD392', INK='#081828', PAPER='#FAF6EE';
-    var dim='rgba(255,255,255,.32)', line='rgba(255,255,255,.2)';
-    var outs=['Comparables','Deal prep','Pipeline'];
-    function label(x,y,t,end){ return '<text x="'+x+'" y="'+y+'" fill="#fff"'+(end?' text-anchor="end"':'')+' style="paint-order:stroke;stroke:'+INK+';stroke-width:4px">'+t+'</text>'; }
-    function hub(x,y,r){
-      return '<circle cx="'+x+'" cy="'+y+'" r="'+(r+10)+'" fill="none" stroke="'+GOLD+'" stroke-opacity=".55" stroke-dasharray="3 5"/>'
-        +'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+PAPER+'"/>'
-        +'<text x="'+x+'" y="'+(y-3)+'" fill="'+INK+'" text-anchor="middle" style="font-weight:700">Governed</text>'
-        +'<text x="'+x+'" y="'+(y+15)+'" fill="'+INK+'" text-anchor="middle" style="font-weight:700">brain</text>';
-    }
-    function draw(){
-      var W=s.clientWidth, H=s.clientHeight, pad=2, g='', i, r, c, k, x, y;
-      if(!W||!H) return;
-      if(W>=600){
-        var top=46, bot=H-10, srcW=72, gap=(bot-top)/8;
-        var hubR=50, hubX=Math.max(pad+srcW+120,W*0.32), hubY=(top+bot)/2;
-        var outW=132, outX=W-pad-outW;
-        var sx0=hubX+hubR+70, sx1=outX-70, cols=6, rows=10;
-        var cw=(sx1-sx0)/(cols-1), rh=(bot-top-10)/(rows-1), dr=Math.min(7,cw/3,rh/3);
-        for(i=0;i<8;i++){
-          y=top+gap*i+gap/2;
-          g+='<path d="M'+(pad+srcW)+','+y+' C'+(hubX-70)+','+y+' '+(hubX-70)+','+hubY+' '+(hubX-hubR)+','+hubY+'" fill="none" stroke="'+line+'" stroke-width="2"/>';
-          g+='<rect x="'+pad+'" y="'+(y-11)+'" width="'+srcW+'" height="22" rx="5" fill="rgba(255,255,255,.08)" stroke="'+dim+'"/><line x1="'+(pad+10)+'" x2="'+(pad+srcW-10)+'" y1="'+y+'" y2="'+y+'" stroke="'+dim+'"/>';
-        }
-        for(r=0;r<rows;r++){
-          y=top+5+rh*r;
-          g+='<path d="M'+(hubX+hubR)+','+hubY+' C'+(sx0-40)+','+hubY+' '+(sx0-40)+','+y+' '+(sx0-dr-4)+','+y+'" fill="none" stroke="'+line+'"/>';
-        }
-        k=0;
-        for(r=0;r<rows;r++) for(c=0;c<cols;c++){
-          if(k++<58) g+='<circle cx="'+(sx0+cw*c)+'" cy="'+(top+5+rh*r)+'" r="'+dr+'" fill="'+GOLD+'"/>';
-        }
-        outs.forEach(function(t,i){
-          var y=hubY+(i-1)*56;
-          g+='<path d="M'+(sx1+dr+4)+','+hubY+' C'+(outX-30)+','+hubY+' '+(outX-30)+','+y+' '+outX+','+y+'" fill="none" stroke="'+line+'" stroke-width="2"/>';
-          g+='<rect x="'+outX+'" y="'+(y-17)+'" width="'+outW+'" height="34" rx="10" fill="'+GOLD+'"/><text x="'+(outX+outW/2)+'" y="'+(y+5)+'" fill="'+INK+'" text-anchor="middle">'+t+'</text>';
-        });
-        g+=hub(hubX,hubY,hubR);
-        g+=label(pad,top-20,'8 data systems')+label(sx0-dr,top-20,'58 AI skills')+label(W-pad,top-20,'Asked in plain English',1);
-      } else {
-        var bw=(W-2*pad-7*6)/8, by=42, hY=150, hR=40, hX=W/2;
-        for(i=0;i<8;i++){
-          x=pad+i*(bw+6);
-          g+='<path d="M'+(x+bw/2)+','+(by+22)+' C'+(x+bw/2)+','+(hY-40)+' '+hX+','+(hY-70)+' '+hX+','+(hY-hR)+'" fill="none" stroke="'+line+'" stroke-width="2"/>';
-          g+='<rect x="'+x+'" y="'+by+'" width="'+bw+'" height="22" rx="5" fill="rgba(255,255,255,.08)" stroke="'+dim+'"/>';
-        }
-        var gy0=246, gy1=380, cols2=10, rows2=6, gx0=pad+12, gx1=W-pad-12;
-        var cw2=(gx1-gx0)/(cols2-1), rh2=(gy1-gy0)/(rows2-1), dr2=Math.min(7,cw2/3,rh2/3);
-        g+='<line x1="'+hX+'" x2="'+hX+'" y1="'+(hY+hR)+'" y2="'+(gy0-30)+'" stroke="'+line+'" stroke-width="2"/>';
-        k=0;
-        for(r=0;r<rows2;r++) for(c=0;c<cols2;c++){
-          if(k++<58) g+='<circle cx="'+(gx0+cw2*c)+'" cy="'+(gy0+rh2*r)+'" r="'+dr2+'" fill="'+GOLD+'"/>';
-        }
-        var ow=(W-2*pad-16)/3, oy=470;
-        outs.forEach(function(t,i){
-          var x=pad+i*(ow+8);
-          g+='<line x1="'+hX+'" x2="'+(x+ow/2)+'" y1="'+(gy1+14)+'" y2="'+(oy-17)+'" stroke="'+line+'" stroke-width="2"/>';
-          g+='<rect x="'+x+'" y="'+(oy-17)+'" width="'+ow+'" height="34" rx="10" fill="'+GOLD+'"/><text x="'+(x+ow/2)+'" y="'+(oy+5)+'" fill="'+INK+'" text-anchor="middle" style="font-size:12.5px">'+t+'</text>';
-        });
-        g+=hub(hX,hY,hR);
-        g+=label(pad,26,'8 data systems')+label(pad,gy0-22,'58 AI skills')+label(pad,oy-34,'Asked in plain English');
-      }
-      s.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+g+'</svg>';
-    }
-    new ResizeObserver(draw).observe(s);
-  })();
 </script>
 </body>
 </html>
