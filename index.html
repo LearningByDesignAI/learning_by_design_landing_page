@@ -80,14 +80,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/lxd.css">
+<link rel="stylesheet" href="/css/brain.css">
+<style>
+  /* demo: the brain band (css/brain.css + js/brain.js) */
+  .brain-band{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:72px}
+  #results{margin-top:16px}
+  #results+.pf-foot{margin-top:2px}
+</style>
 <script>
   window.va = window.va || function () { 
     (window.vaq = window.vaq || []).push(arguments); 
   };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/js/brain.js"></script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N28T7R3S"
@@ -355,6 +363,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<!-- ======= ONE BRAIN, THREE KINDS OF WORK (demo · css/brain.css + js/brain.js) ======= -->
+<section class="brain-band" id="brain">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">The brain behind every workflow</div>
+      <h2>One brain. Three kinds of work.</h2>
+      <p>Every workflow reads the same brain: your sources, your rules, your voice. Pick an area and send it a request.</p>
+    </div>
+    <div class="lbrain" data-brain data-results="#results"></div>
+  </div>
+</section>
+
 <!-- ======= THE AI CAPABILITY LOOP (component: .loop) ======= -->
 <section id="loop" style="padding-top:0">
   <div class="wrap">
@@ -502,13 +522,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="after">Runs a weekly agent across four calendars, and is sending colleagues to the next cohort.</p>
       </article>
     </div>
-    <div class="group-label reveal">Teams we've built with</div>
+    <div class="group-label reveal">Teams we've built with · knowledge, GTM and product</div>
+    <div class="lproof" id="results" data-proof></div>
+    <p class="pf-foot">Swipe, or use the arrows. Some client names are withheld; the numbers are from the engagements.</p>
+    <!-- Previous "Teams we've built with" cards, kept for reference (demo):
     <div class="cards four">
       <article class="card case reveal">
         <div class="k">100 School</div>
         <div class="who">AI upskilling · consumer to B2B</div>
         <p class="before">A 20,000-learner consumer brand with no enterprise revenue.</p>
-        <p class="after"><b>$1M+</b> B2B pipeline and <b>$150K closed</b>, with BCG, Vanta and Ocado Retail.</p>
+        <p class="after">From $0 to <b>$1M+</b> B2B pipeline and <b>$200K+ closed</b>, with BCG, Vanta and Ocado Retail.</p>
         <a class="src" href="/b2b#full-story">Read the case study &rarr;</a>
       </article>
       <article class="card case reveal">
@@ -531,6 +554,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a class="src" href="/assets/pdfs/lxd-ai-capability-loop.pdf">See it on the loop (PDF) &rarr;</a>
       </article>
     </div>
+    -->
     <div class="stats reveal">
       <span class="lead"><b>100 School &times; BCG:</b> an AI upskilling rollout for 300+ employees globally, across two teams</span>
       <span><b>7% &rarr; 75%</b>AI fluency</span>
