@@ -56,49 +56,78 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .brainbox .b-areas{margin-top:22px}
   .brainbox .b-title{color:#fff}
 
-  /* people who build their own */
+  /* transformation: training and enablement */
   .enable{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
-  .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}
-  .panel .k{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
-  .panel h3{font-size:20px;margin-top:8px}
-  .panel .sub{font-size:14.5px;color:var(--muted);margin:8px 0 22px}
-  .db{margin-bottom:20px}
-  .db .lab{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
-  .db .lab b{font-family:var(--display);white-space:nowrap}
-  .track{position:relative;height:28px}
-  .track::before{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:var(--line)}
-  .seg{position:absolute;top:11px;height:6px;border-radius:3px;background:var(--gold)}
-  .dot{position:absolute;top:6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:3px solid var(--navy);background:#fff}
-  .dot.after{background:var(--navy)}
-  .axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
-  .key{display:flex;gap:18px;font-size:12.5px;color:var(--muted);margin-top:14px}
-  .key i{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--navy);margin-right:6px;vertical-align:-1px}
-  .key i.a{background:var(--navy)}
-  .agents{list-style:none;margin:0;padding:0}
-  .agents li{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:4px 16px;padding:13px 0;
-    border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
-  .agents b{font-family:var(--display);color:var(--ink);font-size:15px}
-  .two .col{display:flex;flex-direction:column;gap:18px;min-width:0}
-  .enable .stats{margin-top:0;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;align-content:space-evenly;padding:24px;font-size:14.5px}
-  .enable .stats .lead{grid-column:1/-1;line-height:1.55}
-  .enable .stats .lead b{display:block;font-size:20px;line-height:1.25;margin-bottom:8px}
-  .enable .stats span:not(.lead) b{display:block;font-size:34px;line-height:1.1;color:var(--orange)}
-  .enable .stats .lead b{margin-right:4px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:44px}
+  .enable .k{font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--orange);padding-right:90px}
+  .enable h3{font-size:22px;margin-top:8px;text-wrap:balance}
+  .sheet{position:relative;display:flex;flex-direction:column;min-width:0;padding:28px 28px 22px 46px;border:1px solid #EFE6D2;border-radius:3px;background-color:#FFFDF8;
+    background-image:linear-gradient(90deg,transparent 28px,rgba(201,87,60,.38) 28px,rgba(201,87,60,.38) 29.5px,transparent 29.5px),
+      repeating-linear-gradient(180deg,transparent 0 27px,rgba(30,58,95,.09) 27px 28px);
+    box-shadow:0 22px 36px -26px rgba(8,24,40,.55)}
+  .sheet.in{transform:rotate(var(--r,0deg))}
+  .sheet p,.wall-top p{font-size:15px;color:#3B4441;margin:10px 0 0;max-width:56ch}
+  .pen{margin-top:20px}
+  .pen .lab{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+  .pen .lab b{font:700 22px var(--display);white-space:nowrap}
+  .pen svg{display:block;width:100%;height:auto;overflow:visible}
+  .pen svg *,.trail path{fill:none;stroke-linecap:round;filter:url(#lbd-rough2)}
+  .pen .base{stroke:rgba(30,58,95,.28);stroke-width:2}
+  .grow{stroke:#C0573C;stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s ease .35s}
+  .in .grow{stroke-dashoffset:0}
+  .pen .b4{fill:#FFFDF8;stroke:var(--navy);stroke-width:3}
+  .pen .af{fill:var(--navy);stroke:var(--navy);stroke-width:2}
+  .tally{display:flex;flex-wrap:wrap;gap:18px 34px;margin:24px 0 8px}
+  .tally span{font-size:14px;color:#3B4441}
+  .tally b{display:table;position:relative;font:700 36px/1.1 var(--display);color:var(--ink);white-space:nowrap;margin-bottom:6px}
+  .tally .ring svg{position:absolute;left:-16px;top:-10px;width:calc(100% + 32px);height:calc(100% + 20px);overflow:visible}
+  .tally .ring path{fill:none;stroke:#C0573C;stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:url(#lbd-rough)}
+
+  /* the wall: what people built in the seven-week course */
+  .wall{margin-top:34px;padding:30px 30px 34px;border-radius:18px;background-color:#E3D3B4;border:1px solid #D3BF99;
+    background-image:radial-gradient(rgba(120,80,30,.16) 1px,transparent 1.4px);background-size:9px 9px}
+  .wall .k{color:#7E4718}
+  .wall-top{display:flex;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}
+  .wall-top>div:first-child{flex:1 1 420px}
+  .wall-top .tally{margin:6px 16px 0 0}
+  .trail{position:relative;margin:10px 0 18px;padding-bottom:26px}
+  .trail svg{display:block;width:100%;height:60px;overflow:visible}
+  .trail path{stroke-width:4;vector-effect:non-scaling-stroke}
+  .trail span{position:absolute;bottom:0;left:0;font:600 22px/1 'Caveat',cursive;color:#A8432A}
+  .trail span+span{left:auto;right:0}
+  .stickies{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .stickies li{padding:20px 18px 18px;background:#FCE7A9;box-shadow:0 16px 20px -16px rgba(60,35,5,.7);transition:transform .2s ease;min-width:0}
+  .stickies li:nth-child(4n+1){transform:rotate(-1.6deg)}
+  .stickies li:nth-child(4n+2){transform:rotate(1.1deg);background:#FBD9BE}
+  .stickies li:nth-child(4n+3){transform:rotate(-.7deg);background:#D8E6EE}
+  .stickies li:nth-child(4n){transform:rotate(1.7deg);background:#FFFDF8}
+  .stickies li:hover{transform:rotate(0) translateY(-4px)}
+  .stickies b{display:block;font:700 15px var(--display);color:var(--ink)}
+  .stickies .role{display:block;font-size:13px;color:#4A4A3E;margin-top:2px}
+  .stickies p{margin:12px 0 0;font:600 22px/1.12 'Caveat',cursive;color:var(--navy)}
+  .stickies .say{background:var(--navy)!important}
+  .stickies .say p{margin:0 0 12px;color:#fff;font-size:26px}
+  .stickies .say .role{color:var(--gold)}
 
   #learning .qgrid{margin-top:10px}
-  @media(min-width:921px){#learning .qgrid{grid-template-columns:1.7fr 1.25fr .8fr} #training .eyebrow{white-space:nowrap}}
-  .panel h3{text-wrap:balance}
-  .panel .sub b{color:var(--ink)}
+  @media(min-width:921px){#learning .qgrid{grid-template-columns:1.7fr 1.25fr .8fr}
+    #training .qgrid{grid-template-columns:1.5fr 1.3fr 1fr}}
 
+  @media(prefers-reduced-motion:reduce){.grow{transition:none;stroke-dashoffset:0}}
   @media(max-width:920px){
     .two{grid-template-columns:1fr}
+    .stickies{grid-template-columns:1fr 1fr}
   }
   @media(max-width:640px){
     .brainbox{padding:22px 18px 18px}
   }
   @media(max-width:560px){
-    .agents li{grid-template-columns:1fr}
+    .wall{padding:24px 16px 26px}
+    .stickies{gap:14px}
+    .stickies li{padding:16px 13px}
+    .stickies p{font-size:20px}
+    .sheet{padding:26px 18px 20px 40px}
+    .trail span{font-size:19px}
   }
 </style>
 <script>
@@ -186,12 +215,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>AI products, agents, and systems we've helped partners implement to drive ROI.</h2>
       <p>Each project started via strategic discovery with leadership, shipped with guardrails and permissions, and empowered the team to maintain and iterate after we finished.</p>
     </div>
-    <div class="lproof" data-proof="systems">
-      <figure class="quote" data-a="prod">
-        <blockquote>"David brought exactly what we needed from a fractional product leader: clear product judgment, AI-native capabilities, and a bias to ship. He guided the build-over-buy decision on our custom LMS after the off-the-shelf options fell short, and was instrumental in our successful launch and completion rate from over 500 educators."</blockquote>
-        <figcaption>CEO</figcaption>
-      </figure>
-    </div>
+    <div class="lproof" data-proof="systems"></div>
+    <figure class="quote reveal">
+      <blockquote>"David brought exactly what we needed from a fractional product leader: clear product judgment, AI-native capabilities, and a bias to ship. He guided the build-over-buy decision on our custom LMS after the off-the-shelf options fell short, and was instrumental in our successful launch."</blockquote>
+      <figcaption>CEO</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -221,68 +249,88 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- ======= PEOPLE WHO BUILD THEIR OWN ======= -->
+<!-- ======= TRANSFORMATION: TRAINING AND ENABLEMENT ======= -->
 <section class="enable" id="training">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow">Program Design &amp; Delivery: training, upskilling, enablement, learning design</div>
+      <div class="eyebrow">Transformation: training, upskilling, enablement, learning design</div>
       <h2>We empower, coach, and train others to build with AI.</h2>
       <p>Agents only compound when the team can use, fix and extend them. Our enablement is measured the same way as our builds.</p>
     </div>
     <div class="two">
-      <div class="col">
-      <div class="panel reveal">
+      <div class="sheet reveal" style="--r:-.7deg">
+        <span class="pf-tape" aria-hidden="true"></span><span class="pf-stamp">Measured</span>
         <div class="k">100 School &times; BCG</div>
         <h3>An AI upskilling rollout for 300+ employees</h3>
-        <p class="sub">90%+ completion. Before and after the program.</p>
-        <div class="db">
+        <div class="pen">
           <div class="lab"><span>AI fluency</span><b>7% &rarr; 75%</b></div>
-          <div class="track">
-            <div class="seg" style="left:7%;width:68%"></div>
-            <div class="dot" style="left:7%" title="Before: 7%"></div>
-            <div class="dot after" style="left:75%" title="After: 75%"></div>
-          </div>
+          <svg viewBox="0 0 400 44" role="img" aria-label="AI fluency: 7% before, 75% after">
+            <path class="base" d="M4 26 H396"/>
+            <path class="grow" pathLength="1" d="M31 26 C135 20 193 31 298 25"/>
+            <circle class="b4" cx="31" cy="26" r="8"/><circle class="af" cx="298" cy="25" r="9"/>
+          </svg>
         </div>
-        <div class="db">
+        <div class="pen">
           <div class="lab"><span>Confident AI use</span><b>49% &rarr; 86%</b></div>
-          <div class="track">
-            <div class="seg" style="left:49%;width:37%"></div>
-            <div class="dot" style="left:49%" title="Before: 49%"></div>
-            <div class="dot after" style="left:86%" title="After: 86%"></div>
-          </div>
+          <svg viewBox="0 0 400 44" role="img" aria-label="Confident AI use: 49% before, 86% after">
+            <path class="base" d="M4 26 H396"/>
+            <path class="grow" pathLength="1" d="M196 26 C220 20 314 31 341 25"/>
+            <circle class="b4" cx="196" cy="26" r="8"/><circle class="af" cx="341" cy="25" r="9"/>
+          </svg>
         </div>
-        <div class="axis"><span>0%</span><span>50%</span><span>100%</span></div>
-        <div class="key"><span><i></i>Before</span><span><i class="a"></i>After</span></div>
+        <div class="pf-scrawl">&larr; before and after, 90%+ completed it</div>
       </div>
-      <div class="stats reveal">
-        <span class="lead"><b>Claude workshops, in partnership with Anthropic</b>As an approved Claude SMB Trainer, we teach teams to automate workflows with scheduled tasks, connectors, skills and plugins, and to orchestrate agents.</span>
-        <span><b>3</b>workshops run</span>
-        <span><b>60+</b>attendees</span>
-        <span><b>2 + 1</b>virtual and in person</span>
-        <span><b>80</b>NPS overall</span>
+      <div class="sheet reveal" style="--r:.6deg">
+        <span class="pf-tape" aria-hidden="true"></span><span class="pf-stamp">Hands-on</span>
+        <div class="k">Claude workshops, in partnership with Anthropic</div>
+        <h3>Teams automate their own workflows</h3>
+        <p>As an approved Claude SMB Trainer, we teach scheduled tasks, connectors, skills and plugins, and how to orchestrate agents.</p>
+        <div class="tally">
+          <span><b>3</b>workshops</span><span><b>60+</b>attendees</span><span class="ring"><b>80<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M8 24 C4 10 38 3 68 4 C94 6 99 18 93 28 C84 38 32 40 13 33 C3 28 2 18 9 12"/></svg></b>NPS overall</span>
+        </div>
+        <div class="pf-scrawl">&larr; two virtual, one in person</div>
       </div>
+    </div>
+    <div class="wall reveal">
+      <div class="wall-top">
+        <div>
+          <div class="k">Springboard &middot; enterprise leaders</div>
+          <h3>From prompting to building agents in seven weeks</h3>
+          <p>We designed and built this agentic AI course from scratch, async and live, and have taught about 60 nontechnical leaders across 3 cohorts.</p>
+        </div>
+        <div class="tally"><span><b>~60</b>leaders</span><span class="ring"><b>57 &rarr; 75<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M8 24 C4 10 38 3 68 4 C94 6 99 18 93 28 C84 38 32 40 13 33 C3 28 2 18 9 12"/></svg></b>NPS, first two cohorts</span></div>
       </div>
-      <div class="panel reveal">
-        <div class="k">Springboard &middot; enterprise leaders</div>
-        <h3>From prompting to building agents in seven weeks</h3>
-        <p class="sub">We designed and built this agentic AI course from scratch, async and live, and have taught about 60 nontechnical leaders across 3 cohorts. <b>NPS rose from 57 to 75</b> between the first two.</p>
-        <ul class="agents">
-          <li><b>JPMorgan Chase</b><span>Research and strategy lead built an in-house taxonomy agent.</span></li>
-          <li><b>JPMorgan Chase</b><span>Technology program lead built a stand-up summarizer and a portfolio report agent.</span></li>
-          <li><b>JPMorgan Chase</b><span>Home lending product lead built an agent that drafts the weekly executive update, about 70% of the prep.</span></li>
-          <li><b>JPMorgan Chase</b><span>HR operations lead built a new-hire readiness agent, saving an estimated 96 hours a year.</span></li>
-          <li><b>Target</b><span>Regional security leader built a quarter-over-quarter audit workflow and a sourced benchmark deck.</span></li>
-          <li><b>Target</b><span>HR team member built a school-email triage agent, then was asked to brief HR leadership on the course.</span></li>
-          <li><b>PNC</b><span>Private banking market leader built a weekly agent that works across four calendars.</span></li>
-        </ul>
+      <div class="trail" aria-hidden="true">
+        <svg viewBox="0 0 1000 70" preserveAspectRatio="none"><path class="grow" pathLength="1" d="M10 50 C110 10 170 66 270 40 S430 14 520 42 S690 62 770 32 S920 16 986 26"/></svg>
+        <span>week 1: prompting</span><span>week 7: building agents</span>
       </div>
+      <ul class="stickies" aria-label="What learners built">
+        <li><b>JPMorgan Chase</b><span class="role">Research and strategy lead</span><p>An in-house taxonomy agent</p></li>
+        <li><b>JPMorgan Chase</b><span class="role">Technology program lead</span><p>A stand-up summarizer and a portfolio report agent</p></li>
+        <li><b>Target</b><span class="role">Regional security leader</span><p>A quarter-over-quarter audit workflow and a sourced benchmark deck</p></li>
+        <li><b>PNC</b><span class="role">Private banking market leader</span><p>A weekly agent that works across four calendars</p></li>
+        <li><b>JPMorgan Chase</b><span class="role">Home lending product lead</span><p>An agent that drafts the weekly executive update, about 70% of the prep</p></li>
+        <li><b>JPMorgan Chase</b><span class="role">HR operations lead</span><p>A new-hire readiness agent, saving an estimated 96 hours a year</p></li>
+        <li><b>Target</b><span class="role">HR team member</span><p>A school-email triage agent, then a request to brief HR leadership on the course</p></li>
+        <li class="say"><p>"I've been bragging on y'all all throughout my firm."</p><span class="role">Senior leader, global bank</span></li>
+      </ul>
     </div>
     <div class="group-label reveal">More programs and classrooms</div>
     <div class="lproof" data-proof="training"></div>
-    <figure class="quote reveal">
-      <blockquote>"I've been bragging on y'all all throughout my firm."</blockquote>
-      <figcaption>Senior leader, global bank</figcaption>
-    </figure>
+    <div class="qgrid">
+      <figure class="quote reveal">
+        <blockquote>"The biggest thing is at my workplace, I created one &hellip; I shared that with my team, and now &hellip; everybody wants to build something. &hellip; I'm more excited about that. More than anything else."</blockquote>
+        <figcaption>Learner, on their team catching up</figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote>"It's not enough just for it to work once. You've got to have it be consistent and reliable. And I know we think about that with software, but people in HR don't think about that."</blockquote>
+        <figcaption>Learner, HR team</figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote>"I think this was a perfect sandbox to then think about what I can do &hellip; at work with project management, really."</blockquote>
+        <figcaption>Learner, plumbing and stormwater</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 

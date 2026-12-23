@@ -6,9 +6,7 @@
        data-results  id of a proof row: the "see the results" link filters and scrolls to it
      <div class="lproof" id="results" data-proof></div>
      <div class="lproof" data-proof="learning"></div>
-       data-proof    which card set to show (see SETS); empty is the homepage set;
-                     a set with grid:true shows every card at once, with no arrows;
-                     a <figure data-a> inside the div joins the grid as its last note
+       data-proof    which card set to show (see SETS); empty is the homepage set
    Picking an area in the brain also filters the proof row.
    Sample requests are illustrative; the proof numbers come from client work.
    ========================================================== */
@@ -272,7 +270,7 @@
   /* one component, several card sets: data-proof="learning" picks the set */
   var SETS={
     '':{cards:PROOF, tabs:AKEYS.map(function(k){ return [k,AREAS[k].name,STAMP[k]]; }), auto:true},
-    systems:{cards:SYSTEMS, tabs:[['know','Knowledge and operations','Knowledge'],['gtm','GTM agents','GTM'],['prod','Products and prototyping','Product']], grid:true},
+    systems:{cards:SYSTEMS, tabs:[['know','Knowledge and operations','Knowledge'],['gtm','GTM agents','GTM'],['prod','Products and prototyping','Product']]},
     learning:{cards:LEARNING, tabs:[['product','Product and strategy','Product'],['growth','Growth and funding','Growth']]},
     training:{cards:TRAINING, tabs:[['design','Programs we built','Program'],['teach','Where we teach','Teaching']]}
   };
@@ -281,8 +279,6 @@
   function mountProof(root){
     var SET=SETS[root.getAttribute('data-proof')||'']||SETS[''], CARDS=SET.cards, STAMPS={};
     SET.tabs.forEach(function(t){ STAMPS[t[0]]=t[2]; });
-    if(SET.grid) root.classList.add('pf-grid');
-    var note=root.querySelector('figure');
     var filter='all', touched=false, hovering=false, inView=false, raf=0;
     root.innerHTML='<div class="pf-row"><div class="pf-tabs" role="tablist" aria-label="Filter results"></div>'
       +'<div class="pf-nav"><span class="pf-count" aria-live="polite"></span><button type="button" class="pf-prev" aria-label="Previous result">&larr;</button><button type="button" class="pf-next" aria-label="Next result">&rarr;</button></div></div>'
@@ -325,7 +321,6 @@
       filter=k;
       tabs.querySelectorAll('button').forEach(function(b){ var on=b.getAttribute('data-f')===k; b.classList.toggle('on',on); b.setAttribute('aria-selected',on); });
       track.innerHTML=CARDS.filter(function(c){ return k==='all'||c.a===k; }).map(card).join('');
-      if(note&&(k==='all'||note.getAttribute('data-a')===k)) track.appendChild(note);
       target=null; track.scrollTo({left:0,behavior:'auto'}); measure();
       requestAnimationFrame(function(){ track.scrollTo({left:0,behavior:'auto'}); measure(); });
     }
