@@ -6,7 +6,9 @@
        data-results  id of a proof row: the "see the results" link filters and scrolls to it
      <div class="lproof" id="results" data-proof></div>
      <div class="lproof" data-proof="learning"></div>
-       data-proof    which card set to show (see SETS); empty is the homepage set
+       data-proof    which card set to show (see SETS); empty is the homepage set;
+                     a set with grid:true shows every card at once, with no arrows;
+                     a <figure data-a> inside the div joins the grid as its last note
    Picking an area in the brain also filters the proof row.
    Sample requests are illustrative; the proof numbers come from client work.
    ========================================================== */
@@ -236,6 +238,16 @@
     {a:'proto', ico:'loop', big:'25%+', lbl:'Less founder and engineer back-and-forth', p:'A prototyping engine on the real codebase, so ideas arrive as working screens.', scrawl:'fewer meetings about meetings', mark:'under'},
     {a:'proto', ico:'plug', big:'LMS + agents', lbl:'Prototyped for a Microsoft partner', p:'Agents and integrations for a learning platform, shown working before the build.', scrawl:'demo, then decide', mark:'under'}
   ];
+  var SYSTEMS=[
+    {a:'know', ico:'brain', logo:'locust-walk.png', name:'Locust Walk', big:'58 skills', lbl:'On 8 connected data systems', p:'A <b>governed AI brain</b> for a global life science investment bank. Analysts pull comparables, deal prep and pipeline by asking in plain English.', scrawl:'sources and access governed', mark:'circle'},
+    {a:'gtm', ico:'ads', logo:'roo.png', name:'Roo', big:'500+ ads', lbl:'Shipped to Facebook and Instagram', p:'An autonomous ads agent for a veterinary staffing marketplace, with <b>hard spend caps, approval routing</b> and a full action log. The marketing team owns it.', scrawl:'runs daily, inside guardrails', mark:'circle'},
+    {a:'prod', ico:'voice', logo:'reachall.jpg', sq:1, name:'ReachAll AI', big:'&lt;300ms', lbl:'Latency, against a typical 700 to 800', p:'We built this voice AI platform at 3x lower cost and 99.99% uptime. It was <b>acquired by IKEA\'s parent company</b>.', scrawl:'built, then acquired', mark:'circle'},
+    {a:'gtm', ico:'mailwing', logo:'edstruments.png', name:'Edstruments', big:'1,500+', lbl:'Validated leads · ~1,000 emails a week', p:'A GTM agent, callable over MCP, that finds school-district finance contacts and drafts campaigns. <b>A person reviews and launches each one.</b>', scrawl:'first deal in progress', mark:'circle'},
+    {a:'prod', ico:'check', logo:'mindset-copilot.png', name:'Mindset CoPilot', big:'~80%', lbl:'Completion across nearly 500 educators', p:'As fractional product lead, we helped rebuild the product to <b>replace an external tool</b>, launching first with an early childhood literacy assessment.', scrawl:'launched on time', mark:'circle'},
+    {a:'prod', ico:'window', logo:'trustvet.png', name:'TrustVet', big:'&gt;25%', lbl:'Less founder-engineering back and forth', p:'An AI prototyping lab for a veterinary software company, live with the CEO, on their <b>existing codebase and design system</b>.', scrawl:'in their own demo environment', mark:'circle'},
+    {a:'prod', ico:'flow', logo:'cloudforce.png', name:'Cloudforce', big:'AI lab', lbl:'For rapid product prototyping', p:'With the CEO and CTO of a Microsoft partner serving government and higher ed, we prototyped <b>course-management and Canvas</b> capabilities that shaped the roadmap.', scrawl:'LMS agents, MCP, integrations', mark:'under'},
+    {a:'know', ico:'loop', logo:'lxd-mark.png', sq:1, name:'Learning By Design', big:'20+', lbl:'Skills, plugins and scheduled tasks', p:'Our own operating system: a <b>shared brain, orchestrator and review queue</b> behind our proposals, follow-ups, outreach, research and learning materials.', scrawl:'we run on what we build', mark:'circle'}
+  ];
   var LEARNING=[
     {a:'product', ico:'voice', logo:'cna-simulations.png', name:'CNA Simulations', big:'$850K', lbl:'Workforce grant we helped land', p:'As VP Product, we built AI translation and voice-over across <b>4 languages and 100,000+ words</b> to train nursing assistants, and ran an RFP for training partners across California.', scrawl:'voiced in four languages', mark:'circle'},
     {a:'growth', ico:'growth', logo:'leanlab.png', sq:1, name:'LeanLab Education', big:'$250K', lbl:'Closed in 90 days', p:'Fractional business development for edtech efficacy research, as the <b>first sales hire who wasn\'t a founder</b>. Clients include Magic School and McGraw Hill.', scrawl:'then handed to a full-time hire', mark:'circle'},
@@ -260,6 +272,7 @@
   /* one component, several card sets: data-proof="learning" picks the set */
   var SETS={
     '':{cards:PROOF, tabs:AKEYS.map(function(k){ return [k,AREAS[k].name,STAMP[k]]; }), auto:true},
+    systems:{cards:SYSTEMS, tabs:[['know','Knowledge and operations','Knowledge'],['gtm','GTM agents','GTM'],['prod','Products and prototyping','Product']], grid:true},
     learning:{cards:LEARNING, tabs:[['product','Product and strategy','Product'],['growth','Growth and funding','Growth']]},
     training:{cards:TRAINING, tabs:[['design','Programs we built','Program'],['teach','Where we teach','Teaching']]}
   };
@@ -268,6 +281,8 @@
   function mountProof(root){
     var SET=SETS[root.getAttribute('data-proof')||'']||SETS[''], CARDS=SET.cards, STAMPS={};
     SET.tabs.forEach(function(t){ STAMPS[t[0]]=t[2]; });
+    if(SET.grid) root.classList.add('pf-grid');
+    var note=root.querySelector('figure');
     var filter='all', touched=false, hovering=false, inView=false, raf=0;
     root.innerHTML='<div class="pf-row"><div class="pf-tabs" role="tablist" aria-label="Filter results"></div>'
       +'<div class="pf-nav"><span class="pf-count" aria-live="polite"></span><button type="button" class="pf-prev" aria-label="Previous result">&larr;</button><button type="button" class="pf-next" aria-label="Next result">&rarr;</button></div></div>'
@@ -310,6 +325,7 @@
       filter=k;
       tabs.querySelectorAll('button').forEach(function(b){ var on=b.getAttribute('data-f')===k; b.classList.toggle('on',on); b.setAttribute('aria-selected',on); });
       track.innerHTML=CARDS.filter(function(c){ return k==='all'||c.a===k; }).map(card).join('');
+      if(note&&(k==='all'||note.getAttribute('data-a')===k)) track.appendChild(note);
       target=null; track.scrollTo({left:0,behavior:'auto'}); measure();
       requestAnimationFrame(function(){ track.scrollTo({left:0,behavior:'auto'}); measure(); });
     }

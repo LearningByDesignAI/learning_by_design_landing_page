@@ -110,6 +110,9 @@
   scroll-snap-type:x mandatory;scroll-padding-inline:8px;padding:26px 8px 34px;margin:6px -8px 0;scrollbar-width:none}
 .pf-track::-webkit-scrollbar{display:none}
 .pf-track:focus-visible{outline:3px solid var(--orange);outline-offset:-3px;border-radius:12px}
+.pf-grid .pf-nav{display:none}
+.pf-grid .pf-track{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px;overflow:visible}
+.pf-grid .quote{display:flex;flex-direction:column;justify-content:center}
 .pf-card{scroll-snap-align:start;position:relative;display:flex;flex-direction:column;background-color:#FFFDF8;color:var(--ink);border-radius:3px;
   padding:24px 22px 18px 38px;border:1px solid #EFE6D2;
   background-image:linear-gradient(90deg,transparent 24px,rgba(201,87,60,.38) 24px,rgba(201,87,60,.38) 25.5px,transparent 25.5px),
@@ -137,12 +140,15 @@
 @media(max-width:980px){
   .b-panel{grid-template-columns:1fr}
   .pf-track{grid-auto-columns:calc((100% - 26px) / 2)}
+  .pf-grid .pf-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pf-grid .quote{grid-column:1/-1}
 }
 @media(max-width:720px){
   .b-areas{grid-template-columns:1fr;gap:8px}
   .b-area{padding:8px 14px}
   .b-panel{padding:18px}
   .pf-track{grid-auto-columns:84%;gap:18px}
+  .pf-grid .pf-track{grid-template-columns:minmax(0,1fr);gap:28px}
   .pf-big{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){

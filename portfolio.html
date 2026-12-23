@@ -56,26 +56,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .brainbox .b-areas{margin-top:22px}
   .brainbox .b-title{color:#fff}
 
-  /* systems in production */
-  .builds{list-style:none;margin:34px 0 0;padding:0;background:#fff;border:1px solid var(--line);border-radius:16px}
-  .build{display:grid;grid-template-columns:minmax(0,13.5em) minmax(0,1fr) minmax(0,10em);gap:12px 34px;
-    padding:26px 26px;border-top:1px solid var(--line)}
-  .build:first-child{border-top:0}
-  .build .who .lchip{margin-bottom:12px}
-  .build .who .lchip.sq{padding:6px;min-width:0}
-  .build .who .lchip.sq img{height:34px;border-radius:7px}
-  .build .who b{display:block;font-family:var(--display);font-weight:700;font-size:18px}
-  .build .who span.sector{font-size:13.5px;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
-  .build h3{font-size:20px;margin-bottom:8px}
-  .build p{margin:0;font-size:15.5px;color:var(--muted);max-width:60ch}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-  .tags span{font-family:var(--display);font-weight:600;font-size:11.5px;background:var(--gold-soft);
-    border:1px solid var(--gold);border-radius:999px;padding:3px 10px;color:var(--ink)}
-  .build .num{text-align:right}
-  .build .num b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,40px);
-    line-height:1;color:var(--orange);white-space:nowrap}
-  .build .num span{display:block;font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.35}
-
   /* people who build their own */
   .enable{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
@@ -107,23 +87,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .enable .stats .lead b{margin-right:4px}
 
   #learning .qgrid{margin-top:10px}
-  @media(min-width:921px){#learning .qgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(min-width:921px){#learning .qgrid{grid-template-columns:1.7fr 1.25fr .8fr} #training .eyebrow{white-space:nowrap}}
+  .panel h3{text-wrap:balance}
   .panel .sub b{color:var(--ink)}
 
   @media(max-width:920px){
-    .build{grid-template-columns:minmax(0,1fr) auto}
-    .build .what{grid-column:1/-1;grid-row:2}
-    .build .num{grid-row:1;grid-column:2}
     .two{grid-template-columns:1fr}
   }
   @media(max-width:640px){
     .brainbox{padding:22px 18px 18px}
   }
   @media(max-width:560px){
-    .build{grid-template-columns:minmax(0,1fr);padding:22px 18px}
-    .build .what{grid-row:2;grid-column:1}
-    .build .num{grid-row:3;grid-column:1;text-align:left}
-    .build .num:empty{display:none}
     .agents li{grid-template-columns:1fr}
   }
 </style>
@@ -204,7 +178,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- ======= SYSTEMS IN PRODUCTION ======= -->
+<!-- ======= AI SYSTEMS IN PRODUCTION (cards: SYSTEMS in js/brain.js) ======= -->
 <section id="builds" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -212,108 +186,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>AI products, agents, and systems we've helped partners implement to drive ROI.</h2>
       <p>Each project started via strategic discovery with leadership, shipped with guardrails and permissions, and empowered the team to maintain and iterate after we finished.</p>
     </div>
-    <ul class="builds">
-      <li class="build reveal">
-        <div class="who">
-          <span class="lchip" data-name="Locust Walk"><img src="/assets/logos/locust-walk.png" alt="" onerror="this.style.display='none';this.parentNode.classList.add('noimg')"></span>
-          <b>Locust Walk</b><span class="sector">Global life science investment bank</span>
-        </div>
-        <div class="what">
-          <h3>A governed AI brain the bank runs on</h3>
-          <p>We connected 8 data systems behind 58 AI skills. Analysts pull comparables, deal prep and pipeline by asking in plain English, with sources and access governed.</p>
-          <div class="tags"><span>Claude skills</span><span>MCP</span><span>Governed data access</span></div>
-        </div>
-        <div class="num"><b>58</b><span>skills on 8 systems</span></div>
-      </li>
-      <li class="build reveal">
-        <div class="who">
-          <span class="lchip" data-name="Roo"><img src="/assets/logos/roo.png" alt="" onerror="this.style.display='none';this.parentNode.classList.add('noimg')"></span>
-          <b>Roo</b><span class="sector">Veterinary staffing marketplace</span>
-        </div>
-        <div class="what">
-          <h3>An ads agent that works inside guardrails</h3>
-          <p>We mapped which campaign calls were rules and which needed judgment, then shipped an agent that runs paid social within hard spend caps, publishing limits, approval routing and a full action log. The marketing team owns it.</p>
-          <div class="tags"><span>Autonomous agent</span><span>Spend caps</span><span>Human approval</span></div>
-        </div>
-        <div class="num"><b>500+</b><span>ads to Facebook and Instagram</span></div>
-      </li>
-      <li class="build reveal">
-        <div class="who">
-          <span class="lchip sq" data-name="ReachAll AI"><img src="/assets/logos/reachall.jpg" alt="" onerror="this.style.display='none';this.parentNode.classList.add('noimg')"></span>
-          <b>ReachAll AI</b><span class="sector">Voice AI platform</span>
-        </div>
-        <div class="what">
-          <h3>A voice AI platform acquired by IKEA's parent company</h3>
-          <p>Voice agents usually take 700 to 800ms to answer. We built ReachAll to answer in under 300ms, at 3x lower cost and 99.99% uptime. It was acquired by IKEA's parent company.</p>
-          <div class="tags"><span>Voice AI</span><span>3x lower cost</span><span>99.99% uptime</span></div>
-        </div>
-        <div class="num"><b>&lt;300ms</b><span>latency, against a typical 700 to 800ms</span></div>
-      </li>
-      <li class="build reveal">
-        <div class="who">
-          <span class="lchip" data-name="Cloudforce"><img src="/assets/logos/cloudforce.png" alt="" onerror="this.style.display='none';this.parentNode.classList.add('noimg')"></span>
-          <b>Cloudforce</b><span class="sector">Microsoft partner serving government and higher ed</span>
-        </div>
-        <div class="what">
-          <h3>An AI lab for rapid product prototyping</h3>
-          <p>We helped lead the kickoff with the CEO and CTO to stand up a lab for spinning up new products fast, and prototyped course-management and Canvas capabilities that shaped the roadmap.</p>
-          <div class="tags"><span>Canvas</span><span>MCP</span><span>Rapid prototyping</span></div>
-        </div>
-        <div class="num"><b>LMS</b><span>agents, MCP and integrations</span></div>
-      </li>
-      <li class="build reveal">
-        <div class="who">
-          <span class="lchip" data-name="Mindset CoPilot"><img src="/assets/logos/mindset-copilot.png" alt="" onerror="this.style.display='none';this.parentNode.classList.add('noimg')"></span>
-          <b>Mindset CoPilot</b><span class="sector">AI-native educator feedback platform</span>
-        </div>
-        <div class="what">
-          <h3>A product rebuilt to replace an external tool</h3>
-          <p>As fractional product lead, we helped rebuild the product to parity with the external tool it replaced. The first launch was an early childhood literacy assessment, gated on data accuracy, with AI-assisted triage to close the gaps. It launched on time.</p>
-          <div class="tags"><span>Product rebuild</span><span>Literacy assessment</span><span>AI-assisted QA</span></div>
-        </div>
-        <div class="num"><b>~80%</b><span>completion across nearly 500 educators</span></div>
-      </li>
-      <li class="build reveal">
-        <div class="who">
-          <span class="lchip" data-name="Edstruments"><img src="/assets/logos/edstruments.png" alt="" onerror="this.style.display='none';this.parentNode.classList.add('noimg')"></span>
-          <b>Edstruments</b><span class="sector">K-12 edtech</span>
-        </div>
-        <div class="what">
-          <h3>An outbound system where people keep the launch button</h3>
-          <p>We built a GTM agent, callable over headless MCP, that builds and verifies lists of school-district finance contacts and loads approved batches as paused campaigns. A person reviews, edits and launches each one, and gets notified when a human replies. The first deal is in progress.</p>
-          <div class="tags"><span>GTM agent</span><span>MCP server</span><span>Human-in-the-loop</span></div>
-        </div>
-        <div class="num"><b>1,500+</b><span>validated leads, about 1,000 emails a week</span></div>
-      </li>
-      <li class="build reveal">
-        <div class="who">
-          <span class="lchip" data-name="TrustVet"><img src="/assets/logos/trustvet.png" alt="" onerror="this.style.display='none';this.parentNode.classList.add('noimg')"></span>
-          <b>TrustVet</b><span class="sector">Veterinary software</span>
-        </div>
-        <div class="what">
-          <h3>An AI prototyping lab, live with the CEO</h3>
-          <p>We built a working AI prototyping environment, now live with the CEO. Their team prototypes new ideas in their own demo environment, on their existing codebase and design system.</p>
-          <div class="tags"><span>Prototyping</span><span>Existing codebase</span><span>Design system</span></div>
-        </div>
-        <div class="num"><b>&gt;25%</b><span>less founder-engineering back and forth</span></div>
-      </li>
-      <li class="build reveal">
-        <div class="who">
-          <span class="lchip sq" data-name="Learning By Design"><img src="/assets/logos/lxd-mark.png" alt="" onerror="this.style.display='none';this.parentNode.classList.add('noimg')"></span>
-          <b>Learning By Design</b><span class="sector">Our own operating system</span>
-        </div>
-        <div class="what">
-          <h3>The operating system we run our own firm on</h3>
-          <p>A shared brain and context layer in Google Drive and GitHub, a library of 20+ Claude skills, plugins and scheduled tasks, and a Claude Code harness for longer-running agents. It drafts proposals, meeting follow-ups, cold outreach, conference and event research, writing and learning materials, with a shared review queue, an orchestrator and dashboards. A practice sandbox with guided labs teaches connectors, skills and scheduled tasks.</p>
-          <div class="tags"><span>Claude Code</span><span>Skills and plugins</span><span>Scheduled tasks</span><span>Practice sandbox</span></div>
-        </div>
-        <div class="num"><b>20+</b><span>Claude skills, plugins and scheduled tasks</span></div>
-      </li>
-    </ul>
-    <figure class="quote reveal" style="margin-top:22px">
-      <blockquote>"David brought exactly what we needed from a fractional product leader: clear product judgment, AI-native capabilities, and a bias to ship. He guided the build-over-buy decision on our custom LMS after the off-the-shelf options fell short, and was instrumental in our successful launch and completion rate from over 500 educators."</blockquote>
-      <figcaption>CEO</figcaption>
-    </figure>
+    <div class="lproof" data-proof="systems">
+      <figure class="quote" data-a="prod">
+        <blockquote>"David brought exactly what we needed from a fractional product leader: clear product judgment, AI-native capabilities, and a bias to ship. He guided the build-over-buy decision on our custom LMS after the off-the-shelf options fell short, and was instrumental in our successful launch and completion rate from over 500 educators."</blockquote>
+        <figcaption>CEO</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
