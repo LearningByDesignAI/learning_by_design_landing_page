@@ -1,4 +1,4 @@
-/* Portfolio set pieces (js/board.js): the compounding board, sketch to shipped, and the red pen. */
+/* Portfolio set pieces (js/board.js): the compounding board, sketch to shipped, and the red circles. */
 
 /* ---- the board ---- */
 .bd-view{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:24px}
@@ -44,11 +44,7 @@
 .sk .cap{font:600 16.5px/1.45 var(--display);margin:10px 0 0;min-height:3em}
 .sk .fine{font-size:12.5px;color:#6A5F49;margin:6px 0 0}
 
-/* ---- the red pen ---- */
-.pen-on main{position:relative}
-.pen-on main .wrap{position:relative;z-index:1}
-#redpen{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible}
-#redpen path{fill:none;stroke:#C0573C;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+/* ---- the red circles ---- */
 .pen-on .pf-big svg,.pen-on .ring svg{clip-path:inset(-10px 100% -10px -10px);transition:clip-path .9s ease .25s}
 .pen-on .seen .pf-big svg,.pen-on .seen .ring svg{clip-path:inset(-10px)}
 
@@ -59,7 +55,6 @@
   .bd-note strong{font-size:12px}
   .bd-open>div{padding:20px 18px}
   .bd-open .big{font-size:32px}
-  #redpen path{stroke-width:3}
 }
 @media(prefers-reduced-motion:reduce){
   .bd>svg path{animation:none;stroke-dashoffset:0}

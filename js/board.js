@@ -3,7 +3,7 @@
    1. The compounding board: [data-board] is a card row; the board is added above it,
       with a switch between the two. Card copy comes from SYSTEMS in js/brain.js.
    2. Sketch to shipped: a slider inside the opened note, for names listed in SKETCH.
-   3. The red pen: one line from the hero to the last heading, drawn as you scroll.
+   3. The red circles around results draw themselves.
    Without this script the page still shows the card row.
    ========================================================== */
 (function(){
@@ -146,66 +146,16 @@
     bd.querySelectorAll('img').forEach(function(m){ if(!m.complete) m.addEventListener('load',lay,{once:true}); });
   }
 
-  /* ---------------- the red pen ---------------- */
-  function redPen(){
-    var main=document.querySelector('main'), from=document.querySelector('[data-pen-start]'), to=document.querySelector('[data-pen-end]');
-    if(!main||!from||!to) return;
+  /* ---------------- red circles draw when they come into view ---------------- */
+  function circles(){
     document.documentElement.classList.add('pen-on');
     var seen=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); seen.unobserve(e.target); } }); },{threshold:.3});
     document.querySelectorAll('.lproof,.sheet,.wall-top').forEach(function(x){ seen.observe(x); });
-    var NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg'), path=document.createElementNS(NS,'path');
-    svg.id='redpen'; svg.setAttribute('aria-hidden','true'); svg.append(path); main.append(svg);
-    var len=0, reach=[], raf=0, N=500;
-
-    function build(){
-      var m=main.getBoundingClientRect(), W=m.width, H=main.offsetHeight;
-      function box(e){ var r=e.getBoundingClientRect(); return {l:r.left-m.left,r:r.right-m.left,t:r.top-m.top,b:r.bottom-m.top}; }
-      var wr=main.querySelector('.wrap'), cs=getComputedStyle(wr), wb=box(wr), L=wb.l+parseFloat(cs.paddingLeft), R=wb.r-parseFloat(cs.paddingRight);
-      var gl=L/2, gr=W-gl, wob=Math.min(9,L*.12), a=box(from), z=box(to), P=[];
-      function add(x,y){ P.push([x,y]); }
-      function down(x,y0,y1){ var n=Math.max(1,Math.round((y1-y0)/240)); for(var i=0;i<=n;i++) add(x+(i%2?wob:-wob),y0+(y1-y0)*i/n); }
-      function sec(id){ return box(document.getElementById(id)); }
-      function curl(h){ /* a loop in the empty space beside a heading */
-        if(R-h.r<230) return; var x=(h.r+R)/2+20, y=(h.t+h.b)/2, k=Math.min(46,(h.b-h.t)*.24);
-        add(x+k*1.7,y-k*1.1); add(x,y-k); add(x-k,y); add(x,y+k); add(x+k,y); add(x+k*.2,y-k*.9); add(x-k*1.5,y+k*.5); add(x-k*.6,y+k*2); add(x+k*2,y+k*1.9);
-      }
-      function head(id){ return box(document.querySelector('#'+id+' .sec-head')); }
-      var f=box(document.querySelector('.feature')), b=sec('builds'), l=sec('learning'), t=sec('training'), c=sec('contact');
-      /* underline the hero word, then drop to the right margin */
-      add(a.l,a.b+1); add((a.l+a.r)/2,a.b-3); add(a.r+4,a.b);
-      add(Math.min(a.r+34,gr),a.b+34);
-      var gap=f.t-6; add(Math.min(a.r+20,gr-20),gap-30); add((a.r+gr)/2,gap-8);
-      down(gr,f.t+30,b.t-30); curl(head('builds')); down(gr,head('builds').b+30,b.b-70);
-      add((gl+gr)/2,b.b-34);
-      down(gl,l.t+20,l.b-50);
-      add((gl+gr)/2,l.b-26);
-      down(gr,t.t+24,head('training').t); curl(head('training')); down(gr,head('training').b+30,c.t+10);
-      if(L<40) add(gr,z.b-14); /* phones: stay clear of the heading */
-      add(z.r+(gr-z.r)*.45,z.b+4); add(z.r+2,z.b+3); add((z.l+z.r)/2,z.b-1); add(z.l,z.b+4);
-      var d='M'+P[0];
-      for(var i=0;i<P.length-1;i++){ var p0=P[i-1]||P[i], p1=P[i], p2=P[i+1], p3=P[i+2]||p2;
-        d+=' C'+[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]].map(function(v){ return v.toFixed(1); }).join(' '); }
-      svg.setAttribute('width',W); svg.setAttribute('height',H); path.setAttribute('d',d);
-      len=path.getTotalLength(); path.style.strokeDasharray=len+' '+len;
-      reach=[]; var top=0; for(var j=0;j<=N;j++){ top=Math.max(top,path.getPointAtLength(len*j/N).y); reach.push(top); }
-      draw();
-    }
-    function draw(){
-      raf=0; if(still){ path.style.strokeDashoffset=0; return; }
-      var y=innerHeight*.68-main.getBoundingClientRect().top, lo=0, hi=N;
-      if(scrollY+innerHeight>=document.documentElement.scrollHeight-4) lo=N;
-      while(lo<hi){ var mid=(lo+hi)>>1; if(reach[mid]<y) lo=mid+1; else hi=mid; }
-      path.style.strokeDashoffset=len*(1-lo/N);
-    }
-    addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(draw); },{passive:true});
-    var tmr; new ResizeObserver(function(){ clearTimeout(tmr); tmr=setTimeout(build,120); }).observe(main);
-    if(document.fonts) document.fonts.ready.then(build);
-    build();
   }
 
   function init(){
     if(window.LBDsystems) document.querySelectorAll('[data-board]').forEach(mountBoard);
-    redPen();
+    circles();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();

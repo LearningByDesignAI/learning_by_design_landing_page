@@ -1,0 +1,46 @@
+/* Portfolio lamps (js/lamps.js): a cord down the page, a lamp per section, and lights out. */
+.lamps-on main{position:relative}
+.lamps-on main .wrap{position:relative;z-index:1}
+.lamps-on .final{padding-top:196px}
+#cord{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible}
+#cord path{fill:none;stroke:#1E3A5F;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#cord .trunk,#cord .wire{stroke-width:2.6}
+#cord .lamp path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s ease,fill .25s}
+#cord .lamp.drawn path{stroke-dashoffset:0}
+#cord .lamp.now path{transition:fill .25s} /* already drawn before a resize */
+#cord .halo{opacity:0;transition:opacity .35s}
+#cord .lamp.lit .halo{opacity:1;animation:lamp-flick .5s linear}
+#cord .lamp .lite{fill:#FFFDF8}
+#cord .lamp.lit .lite{fill:#FAD392}
+#cord .lamp .shade{fill:#FFFDF8}
+#cord .lamp.lit .shade{fill:#FFE9BF}
+#cord .lamp .solid{fill:#1E3A5F}
+#cord .lamp:not(.drawn) .lite,#cord .lamp:not(.drawn) .shade,#cord .lamp:not(.drawn) .solid{fill:transparent}
+@keyframes lamp-flick{0%{opacity:0}18%{opacity:.9}30%{opacity:.15}48%{opacity:1}60%{opacity:.5}100%{opacity:1}}
+
+#lampkeys{position:absolute;inset:0;z-index:3;pointer-events:none}
+#lampkeys button{position:absolute;pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;border-radius:14px;-webkit-tap-highlight-color:transparent}
+#lampkeys button[disabled]{pointer-events:none}
+#lampkeys button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+#lampkeys span{position:absolute;left:50%;top:100%;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;font:600 21px/1 'Caveat',cursive;color:#A8432A;opacity:0;transition:opacity .3s;pointer-events:none}
+#lampkeys .side span{left:auto;right:calc(100% + 6px);top:40%;transform:rotate(-3deg)}
+#lampkeys .master span,.night #lampkeys button:not([aria-pressed=true]) span,.night #lampkeys button:hover span{opacity:1}
+
+/* the dark room: everything under it is multiplied, so lamps reveal the real page */
+#dark{position:fixed;inset:0;z-index:60;pointer-events:none;isolation:isolate;overflow:hidden;mix-blend-mode:multiply;background:#fff;opacity:0;visibility:hidden;transition:opacity .5s,background-color .8s,visibility 0s .5s}
+.night #dark{opacity:1;visibility:visible;transition:opacity .5s,background-color .8s}
+#dark i{position:absolute;border-radius:50%;mix-blend-mode:screen;background:radial-gradient(closest-side,#FFF6DE 0,rgba(255,232,180,.88) 38%,rgba(255,214,140,.35) 70%,transparent)}
+#dark .room{position:absolute;left:0;top:0;will-change:transform;mix-blend-mode:screen}
+#dark .room i{opacity:0;transition:opacity .4s}
+#dark .room i.lit{opacity:1}
+#dark .torch{left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;background:radial-gradient(closest-side,rgba(255,250,235,.9),rgba(255,240,205,.5) 55%,transparent)}
+#lampbar{position:fixed;left:50%;bottom:20px;transform:translate(-50%,90px);z-index:70;display:flex;align-items:center;gap:14px;background:#FFFDF8;color:var(--ink);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 14px 34px rgba(0,0,0,.45);font:600 14.5px var(--display);white-space:nowrap;visibility:hidden;transition:transform .4s,visibility 0s .4s}
+.night #lampbar{transform:translate(-50%,0);visibility:visible;transition:transform .4s}
+#lampbar button{font:600 14px var(--display);border:0;border-radius:999px;background:var(--gold);color:var(--ink);padding:10px 16px;cursor:pointer}
+#lampbar button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media(max-width:720px){
+  .lamps-on .final{padding-top:158px}
+  #cord path{stroke-width:2.4}
+  #dark .torch{width:300px;height:300px;margin:-150px 0 0 -150px}
+}
+@media(prefers-reduced-motion:reduce){#cord *,#dark,#dark *,#lampbar{transition:none!important;animation:none!important}}
