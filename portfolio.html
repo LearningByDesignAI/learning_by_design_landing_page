@@ -92,7 +92,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .wall-top .tally{margin:6px 16px 0 0}
   .trail{position:relative;margin:10px 0 18px;padding-bottom:26px}
   .trail svg{display:block;width:100%;height:60px;overflow:visible}
-  .trail path{stroke-width:4;vector-effect:non-scaling-stroke}
+  .trail path{stroke:#C0573C;stroke-width:4;vector-effect:non-scaling-stroke}
+  .trail svg{clip-path:inset(-20px 100% -20px -10px);transition:clip-path 1.6s ease .35s}
+  .in .trail svg{clip-path:inset(-20px -10px -20px -10px)}
   .trail span{position:absolute;bottom:0;left:0;font:600 22px/1 'Caveat',cursive;color:#A8432A}
   .trail span+span{left:auto;right:0}
   .stickies{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -113,7 +115,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media(min-width:921px){#learning .qgrid{grid-template-columns:1.7fr 1.25fr .8fr}
     #training .qgrid{grid-template-columns:1.5fr 1.3fr 1fr}}
 
-  @media(prefers-reduced-motion:reduce){.grow{transition:none;stroke-dashoffset:0}}
+  @media(prefers-reduced-motion:reduce){.grow,.trail svg{transition:none!important}}
   @media(max-width:920px){
     .two{grid-template-columns:1fr}
     .stickies{grid-template-columns:1fr 1fr}
@@ -301,7 +303,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="tally"><span><b>~60</b>leaders</span><span class="ring"><b>57 &rarr; 75<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M8 24 C4 10 38 3 68 4 C94 6 99 18 93 28 C84 38 32 40 13 33 C3 28 2 18 9 12"/></svg></b>NPS, first two cohorts</span></div>
       </div>
       <div class="trail" aria-hidden="true">
-        <svg viewBox="0 0 1000 70" preserveAspectRatio="none"><path class="grow" pathLength="1" d="M10 50 C110 10 170 66 270 40 S430 14 520 42 S690 62 770 32 S920 16 986 26"/></svg>
+        <svg viewBox="0 0 1000 70" preserveAspectRatio="none"><path d="M10 50 C110 10 170 66 270 40 S430 14 520 42 S690 62 770 32 S920 16 986 26"/></svg>
         <span>week 1: prompting</span><span>week 7: building agents</span>
       </div>
       <ul class="stickies" aria-label="What learners built">
