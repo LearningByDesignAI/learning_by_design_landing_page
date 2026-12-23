@@ -130,6 +130,7 @@
 .pf-lbl{font:700 11.5px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#6A5F49;margin-top:12px}
 .pf-card p{font-size:14.5px;line-height:1.55;color:#3B4441;margin:10px 0 0}
 .pf-card p b{color:var(--ink)}
+.pf-card p a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:#C0573C;text-underline-offset:3px}
 .pf-scrawl{font:600 22px/1.1 'Caveat',cursive;color:#C0573C;margin-top:auto;padding-top:12px;transform:rotate(-1.5deg);transform-origin:left}
 .pf-foot{font-size:13px;color:var(--muted);margin:0}
 

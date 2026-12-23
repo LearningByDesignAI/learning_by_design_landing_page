@@ -106,7 +106,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .enable .stats span:not(.lead) b{display:block;font-size:34px;line-height:1.1;color:var(--orange)}
   .enable .stats .lead b{margin-right:4px}
 
-  #learning .quote{margin-top:10px}
+  #learning .qgrid{margin-top:10px}
+  @media(min-width:921px){#learning .qgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .panel .sub b{color:var(--ink)}
 
   @media(max-width:920px){
@@ -207,9 +208,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section id="builds" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow">Systems in production</div>
-      <h2>Built with the people who do the work.</h2>
-      <p>Each one began in discovery with the people who do the work, ships with guardrails a reviewer can read, and stays with the team that owns it.</p>
+      <div class="eyebrow">AI Systems in production</div>
+      <h2>AI products, agents, and systems we've helped partners implement to drive ROI.</h2>
+      <p>Each project started via strategic discovery with leadership, shipped with guardrails and permissions, and empowered the team to maintain and iterate after we finished.</p>
     </div>
     <ul class="builds">
       <li class="build reveal">
@@ -309,6 +310,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="num"><b>20+</b><span>Claude skills, plugins and scheduled tasks</span></div>
       </li>
     </ul>
+    <figure class="quote reveal" style="margin-top:22px">
+      <blockquote>"David brought exactly what we needed from a fractional product leader: clear product judgment, AI-native capabilities, and a bias to ship. He guided the build-over-buy decision on our custom LMS after the off-the-shelf options fell short, and was instrumental in our successful launch and completion rate from over 500 educators."</blockquote>
+      <figcaption>CEO</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -321,10 +326,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>Product, strategy and growth work for the people who teach, train and hire.</p>
     </div>
     <div class="lproof" data-proof="learning"></div>
-    <figure class="quote reveal">
-      <blockquote>"LXD brought crucial energy and momentum to our tiger team when we needed GTM and productization expertise. They delivered a comprehensive market landscape analysis, went beyond simple sizing to uncover atypical insights, and gave leadership the clarity to make key strategic decisions."</blockquote>
-      <figcaption>Jennifer Giffels · then project lead, JFF Labs</figcaption>
-    </figure>
+    <div class="qgrid">
+      <figure class="quote reveal">
+        <blockquote>"LXD brought crucial energy and momentum to our tiger team when we needed GTM and productization expertise. They delivered a comprehensive market landscape analysis, went beyond simple sizing to uncover atypical insights, and gave leadership the clarity to make key strategic decisions."</blockquote>
+        <figcaption>Jennifer Giffels · then project lead, JFF Labs</figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote>"LXD has been a cheat code for 100 School. He didn't just advise, he showed up like a cofounder. The result: 7-figure pipeline created and 6 figures closed, with BCG, Vanta, Ocado Retail and New Balance."</blockquote>
+        <figcaption>Max Haining · CEO, 100 School</figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote>"A new CRM, 150 personalized emails and 5+ high-value meetings a week."</blockquote>
+        <figcaption>James Cryan · CEO, Willow Education</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -332,8 +347,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="enable" id="training">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow">Training and learning design</div>
-      <h2>People who build their own.</h2>
+      <div class="eyebrow">Program Design &amp; Delivery: training, upskilling, enablement, learning design</div>
+      <h2>We empower, coach, and train others to build with AI.</h2>
       <p>Agents only compound when the team can use, fix and extend them. Our enablement is measured the same way as our builds.</p>
     </div>
     <div class="two">
@@ -371,7 +386,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="panel reveal">
         <div class="k">Springboard &middot; enterprise leaders</div>
-        <h3>From using AI to building with it in seven weeks</h3>
+        <h3>From prompting to building agents in seven weeks</h3>
         <p class="sub">We designed and built this agentic AI course from scratch, async and live, and have taught about 60 nontechnical leaders across 3 cohorts. <b>NPS rose from 57 to 75</b> between the first two.</p>
         <ul class="agents">
           <li><b>JPMorgan Chase</b><span>Research and strategy lead built an in-house taxonomy agent.</span></li>
@@ -386,14 +401,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="group-label reveal">More programs and classrooms</div>
     <div class="lproof" data-proof="training"></div>
+    <figure class="quote reveal">
+      <blockquote>"I've been bragging on y'all all throughout my firm."</blockquote>
+      <figcaption>Senior leader, global bank</figcaption>
+    </figure>
   </div>
 </section>
 
 <!-- ======= FINAL CTA ======= -->
 <section class="final" id="contact" style="border-top:0">
   <div class="wrap">
-    <h2 style="margin-top:0">Start with one workflow.</h2>
-    <p>Your first 3 ROI-positive AI agents, live in 3 months, with your team trained to run them.</p>
+    <h2 style="margin-top:0">Build an AI system that compounds.</h2>
+    <p>As well as your next 3 ROI-positive AI agents, with your team trained to run them.</p>
     <a class="btn gold" href="https://cal.com/davidfu/30min" data-cta="final" style="font-size:17px;padding:15px 26px">Book a call with David</a>
   </div>
 </section>
