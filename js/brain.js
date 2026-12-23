@@ -246,6 +246,7 @@
     {a:'prod', ico:'flow', logo:'cloudforce.png', name:'Cloudforce', big:'AI lab', lbl:'For rapid product prototyping', p:'With the CEO and CTO of a Microsoft partner serving government and higher ed, we prototyped <b>course-management and Canvas</b> capabilities that shaped the roadmap.', scrawl:'LMS agents, MCP, integrations', mark:'under'},
     {a:'know', ico:'loop', logo:'lxd-mark.png', sq:1, name:'Learning By Design', big:'20+', lbl:'Skills, plugins and scheduled tasks', p:'Our own operating system: a <b>shared brain, orchestrator and review queue</b> behind our proposals, follow-ups, outreach, research and learning materials.', scrawl:'we run on what we build', mark:'circle'}
   ];
+  window.LBDsystems=SYSTEMS; /* also shown on the board, js/board.js */
   var LEARNING=[
     {a:'product', ico:'voice', logo:'cna-simulations.png', name:'CNA Simulations', big:'$850K', lbl:'Workforce grant we helped land', p:'As VP Product, we built AI translation and voice-over across <b>4 languages and 100,000+ words</b> to train nursing assistants, and ran an RFP for training partners across California.', scrawl:'voiced in four languages', mark:'circle'},
     {a:'growth', ico:'growth', logo:'leanlab.png', sq:1, name:'LeanLab Education', big:'$250K', lbl:'Closed in 90 days', p:'Fractional business development for edtech efficacy research, as the <b>first sales hire who wasn\'t a founder</b>. Clients include Magic School and McGraw Hill.', scrawl:'then handed to a full-time hire', mark:'circle'},

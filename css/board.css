@@ -1,0 +1,67 @@
+/* Portfolio set pieces (js/board.js): the compounding board, sketch to shipped, and the red pen. */
+
+/* ---- the board ---- */
+.bd-view{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:24px}
+.bd-hint{font:600 23px/1.1 'Caveat',cursive;color:#A8432A;margin:0}
+.bd-blocks{margin:18px 0 14px}
+.bd{position:relative;height:530px;border-radius:18px;border:1px solid #CBB589;background-color:#E3D3B4;
+  background-image:radial-gradient(rgba(120,80,30,.17) 1px,transparent 1.4px);background-size:9px 9px;overflow:hidden}
+.bd>svg{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.bd>svg path{fill:none;stroke:#C0573C;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:bd-draw .6s ease forwards;filter:drop-shadow(0 4px 2px rgba(60,20,0,.3))}
+@keyframes bd-draw{to{stroke-dashoffset:0}}
+.bd-note{position:absolute;z-index:2;width:21.5%;padding:30px 16px 14px;background:#FFFDF8 repeating-linear-gradient(180deg,transparent 0 23px,rgba(30,58,95,.08) 23px 24px);
+  border-radius:2px;box-shadow:0 16px 22px -16px rgba(60,35,5,.75);cursor:grab;user-select:none;-webkit-user-select:none;transform:rotate(var(--r));transition:opacity .3s,box-shadow .2s}
+.bd-note:hover{box-shadow:0 24px 26px -16px rgba(60,35,5,.8)}
+.bd.sel .bd-note.drag{cursor:grabbing;z-index:3;opacity:1}
+.bd-note:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.bd-note::before{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#F3AE98,#C0573C 60%);box-shadow:0 3px 3px rgba(0,0,0,.3)}
+.bd-note img{display:block;height:24px;width:auto;max-width:112px;object-fit:contain;object-position:left;pointer-events:none;mix-blend-mode:multiply}
+.bd-note strong{display:flex;align-items:center;gap:8px;min-height:26px;font:700 13px var(--display);color:var(--navy)}
+.bd-note b{display:block;font:700 clamp(21px,2.3vw,29px)/1.15 var(--display);letter-spacing:-.02em;color:var(--ink);margin:6px 0 2px}
+.bd-note .l{display:block;font-size:12.5px;line-height:1.35;color:#3B4441}
+.bd-note em{display:block;font:600 18px/1 'Caveat',cursive;color:#A8432A;margin-top:8px}
+.bd.sel .bd-note{opacity:.42}
+.bd.sel .bd-note.hit,.bd.sel .bd-note:hover,.bd.sel .bd-note:focus-visible{opacity:1}
+.bd.sel .bd-note.hit{z-index:3}
+.bd-say{font:600 26px/1.15 'Caveat',cursive;color:#A8432A;margin:14px 0 26px;min-height:30px}
+
+/* ---- an opened note, with sketch to shipped on some ---- */
+.bd-open{border:0;padding:0;width:min(860px,calc(100vw - 28px));max-height:calc(100dvh - 28px);border-radius:4px;color:var(--ink);
+  background:#FFFDF8 repeating-linear-gradient(180deg,transparent 0 27px,rgba(30,58,95,.07) 27px 28px);box-shadow:0 40px 80px -20px rgba(8,24,40,.6)}
+.bd-open::backdrop{background:rgba(8,24,40,.6)}
+.bd-open>div{padding:26px 30px 28px}
+.bd-open .x{float:right;font:600 14px var(--display);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--ink)}
+.bd-open .x:focus-visible,.bd-open input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.bd-open h3{font:700 14px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin:8px 0 0}
+.bd-open .big{font:700 40px/1.1 var(--display);letter-spacing:-.02em;margin:8px 0 2px}
+.bd-open .lbl{font-weight:600;color:#6A5F49;margin:0}
+.bd-open .txt{margin:12px 0 0;max-width:64ch;color:#3B4441}
+.sk{border-top:2px dashed #DCCFB4;margin-top:20px;padding-top:14px}
+.sk svg{display:block;width:100%;height:auto}
+.sk input{width:100%;accent-color:#C0573C;margin:12px 0 2px;height:28px}
+.sk .ends{display:flex;justify-content:space-between;font:600 21px 'Caveat',cursive;color:#A8432A}
+.sk .cap{font:600 16.5px/1.45 var(--display);margin:10px 0 0;min-height:3em}
+.sk .fine{font-size:12.5px;color:#6A5F49;margin:6px 0 0}
+
+/* ---- the red pen ---- */
+.pen-on main{position:relative}
+.pen-on main .wrap{position:relative;z-index:1}
+#redpen{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible}
+#redpen path{fill:none;stroke:#C0573C;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pen-on .pf-big svg,.pen-on .ring svg{clip-path:inset(-10px 100% -10px -10px);transition:clip-path .9s ease .25s}
+.pen-on .seen .pf-big svg,.pen-on .seen .ring svg{clip-path:inset(-10px)}
+
+@media(max-width:720px){
+  .bd{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;padding:22px 12px 24px}
+  .bd>svg{z-index:1}
+  .bd-note{position:relative;width:auto;cursor:pointer;padding:16px 12px 12px}
+  .bd-note strong{font-size:12px}
+  .bd-open>div{padding:20px 18px}
+  .bd-open .big{font-size:32px}
+  #redpen path{stroke-width:3}
+}
+@media(prefers-reduced-motion:reduce){
+  .bd>svg path{animation:none;stroke-dashoffset:0}
+  .pen-on .pf-big svg,.pen-on .ring svg{clip-path:none;transition:none}
+}
