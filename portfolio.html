@@ -36,7 +36,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/lxd.css">
 <link rel="stylesheet" href="/css/brain.css">
 <style>
@@ -99,8 +99,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .agents li{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:4px 16px;padding:13px 0;
     border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
   .agents b{font-family:var(--display);color:var(--ink);font-size:15px}
-  .enable .stats{margin-top:18px}
+  .two .col{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .enable .stats{margin-top:0;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;align-content:space-evenly;padding:24px;font-size:14.5px}
+  .enable .stats .lead{grid-column:1/-1;line-height:1.55}
+  .enable .stats .lead b{display:block;font-size:20px;line-height:1.25;margin-bottom:8px}
+  .enable .stats span:not(.lead) b{display:block;font-size:34px;line-height:1.1;color:var(--orange)}
   .enable .stats .lead b{margin-right:4px}
+
+  #learning .quote{margin-top:10px}
+  .panel .sub b{color:var(--ink)}
 
   @media(max-width:920px){
     .build{grid-template-columns:minmax(0,1fr) auto}
@@ -173,7 +180,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="eyebrow">In production</div>
       <ol>
         <li><b>58</b> <span>AI skills behind one investment bank</span></li>
-        <li><b>500+</b> <span>ads shipped by one agent</span></li>
+        <li><b>500+</b> <span>Facebook and Instagram ads managed and shipped daily by one agent</span></li>
         <li class="roi"><b>49% &rarr; 86%</b> <span>confident AI use across 300+ employees</span></li>
       </ol>
     </div>
@@ -259,9 +266,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <b>Mindset CoPilot</b><span class="sector">AI-native educator feedback platform</span>
         </div>
         <div class="what">
-          <h3>A launch gated on data accuracy</h3>
-          <p>As fractional product lead, we made data accuracy the launch gate and used AI-assisted triage with engineering to close the gaps. It launched on time.</p>
-          <div class="tags"><span>Product launch</span><span>AI-assisted QA</span></div>
+          <h3>A product rebuilt to replace an external tool</h3>
+          <p>As fractional product lead, we helped rebuild the product to parity with the external tool it replaced. The first launch was an early childhood literacy assessment, gated on data accuracy, with AI-assisted triage to close the gaps. It launched on time.</p>
+          <div class="tags"><span>Product rebuild</span><span>Literacy assessment</span><span>AI-assisted QA</span></div>
         </div>
         <div class="num"><b>~80%</b><span>completion across nearly 500 educators</span></div>
       </li>
@@ -305,15 +312,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- ======= PEOPLE WHO BUILD THEIR OWN ======= -->
-<section class="enable">
+<!-- ======= LEARNING AND EDUCATION WORK (cards: LEARNING in js/brain.js) ======= -->
+<section id="learning" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow">Enablement</div>
+      <div class="eyebrow">Learning and education</div>
+      <h2>Where we started, and still build.</h2>
+      <p>Product, strategy and growth work for the people who teach, train and hire.</p>
+    </div>
+    <div class="lproof" data-proof="learning"></div>
+    <figure class="quote reveal">
+      <blockquote>"LXD brought crucial energy and momentum to our tiger team when we needed GTM and productization expertise. They delivered a comprehensive market landscape analysis, went beyond simple sizing to uncover atypical insights, and gave leadership the clarity to make key strategic decisions."</blockquote>
+      <figcaption>Jennifer Giffels · then project lead, JFF Labs</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ======= PEOPLE WHO BUILD THEIR OWN ======= -->
+<section class="enable" id="training">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Training and learning design</div>
       <h2>People who build their own.</h2>
       <p>Agents only compound when the team can use, fix and extend them. Our enablement is measured the same way as our builds.</p>
     </div>
     <div class="two">
+      <div class="col">
       <div class="panel reveal">
         <div class="k">100 School &times; BCG</div>
         <h3>An AI upskilling rollout for 300+ employees</h3>
@@ -337,24 +361,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="axis"><span>0%</span><span>50%</span><span>100%</span></div>
         <div class="key"><span><i></i>Before</span><span><i class="a"></i>After</span></div>
       </div>
+      <div class="stats reveal">
+        <span class="lead"><b>Claude workshops, in partnership with Anthropic</b>As an approved Claude SMB Trainer, we teach teams to automate workflows with scheduled tasks, connectors, skills and plugins, and to orchestrate agents.</span>
+        <span><b>3</b>workshops run</span>
+        <span><b>60+</b>attendees</span>
+        <span><b>2 + 1</b>virtual and in person</span>
+        <span><b>80</b>NPS overall</span>
+      </div>
+      </div>
       <div class="panel reveal">
-        <div class="k">Enterprise leaders</div>
+        <div class="k">Springboard &middot; enterprise leaders</div>
         <h3>From using AI to building with it in seven weeks</h3>
-        <p class="sub">We have run this agentic AI workshop with about 20 leaders across 3 cohorts, and counting. Nontechnical leaders ship their own agents.</p>
+        <p class="sub">We designed and built this agentic AI course from scratch, async and live, and have taught about 60 nontechnical leaders across 3 cohorts. <b>NPS rose from 57 to 75</b> between the first two.</p>
         <ul class="agents">
           <li><b>JPMorgan Chase</b><span>Research and strategy lead built an in-house taxonomy agent.</span></li>
           <li><b>JPMorgan Chase</b><span>Technology program lead built a stand-up summarizer and a portfolio report agent.</span></li>
+          <li><b>JPMorgan Chase</b><span>Home lending product lead built an agent that drafts the weekly executive update, about 70% of the prep.</span></li>
+          <li><b>JPMorgan Chase</b><span>HR operations lead built a new-hire readiness agent, saving an estimated 96 hours a year.</span></li>
           <li><b>Target</b><span>Regional security leader built a quarter-over-quarter audit workflow and a sourced benchmark deck.</span></li>
+          <li><b>Target</b><span>HR team member built a school-email triage agent, then was asked to brief HR leadership on the course.</span></li>
           <li><b>PNC</b><span>Private banking market leader built a weekly agent that works across four calendars.</span></li>
         </ul>
       </div>
     </div>
-    <div class="stats reveal">
-      <span class="lead"><b>Claude workshops, in partnership with Anthropic:</b> as an approved Claude SMB Trainer, we teach teams to automate workflows with scheduled tasks, connectors, skills and plugins, and to orchestrate agents.</span>
-      <span><b>3</b>workshops run</span>
-      <span><b>60+</b>attendees</span>
-      <span><b>2 + 1</b>virtual and in person</span>
-    </div>
+    <div class="group-label reveal">More programs and classrooms</div>
+    <div class="lproof" data-proof="training"></div>
   </div>
 </section>
 
