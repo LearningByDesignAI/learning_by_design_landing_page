@@ -5,6 +5,8 @@
        data-dark     ink theme (portfolio's featured box)
        data-results  id of a proof row: the "see the results" link filters and scrolls to it
      <div class="lproof" id="results" data-proof></div>
+     <div class="lproof" data-proof="learning"></div>
+       data-proof    which card set to show (see SETS); empty is the homepage set
    Picking an area in the brain also filters the proof row.
    Sample requests are illustrative; the proof numbers come from client work.
    ========================================================== */
@@ -201,7 +203,19 @@
     ads:'<svg viewBox="0 0 180 130" fill="none" stroke="#FBF4E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><rect x="58" y="14" width="78" height="56" rx="5" opacity=".45"/><rect x="46" y="27" width="78" height="56" rx="5" opacity=".7"/><rect x="34" y="40" width="78" height="56" rx="5"/><path d="M44 54 h40 M44 64 h28"/><rect x="44" y="74" width="26" height="12" rx="3" stroke="#FFB77D"/><path d="M122 110 a22 22 0 0 1 44 0" stroke="#FFB77D"/><path d="M144 110 L156 96"/><path d="M162 92 l4 -4" stroke="#FFB77D"/></svg>',
     window:'<svg viewBox="0 0 180 130" fill="none" stroke="#FBF4E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><rect x="24" y="16" width="132" height="96" rx="6"/><path d="M24 32 H156"/><circle cx="34" cy="24" r="2"/><circle cx="42" cy="24" r="2"/><rect x="36" y="42" width="40" height="58" rx="3"/><path d="M88 46 h54 M88 56 h40 M88 70 h54 M88 80 h30"/><path d="M120 92 l12 12 l-5 1 l4 7 l-4 2 l-4 -7 l-4 4 z" stroke="#FFB77D"/></svg>',
     loop:'<svg viewBox="0 0 180 130" fill="none" stroke="#FBF4E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><circle cx="34" cy="65" r="12"/><circle cx="146" cy="65" r="12"/><path d="M50 52 C64 24 116 24 130 52"/><path d="M121 46 l9 6 l3 -10"/><path d="M130 78 C116 106 64 106 50 78" stroke="#FFB77D"/><path d="M59 84 l-9 -6 l-3 10" stroke="#FFB77D"/><path d="M80 18 l20 -6 M78 40 l24 -8" stroke-dasharray="2 5" opacity=".5"/></svg>',
-    plug:'<svg viewBox="0 0 180 130" fill="none" stroke="#FBF4E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><path d="M20 65 H66"/><rect x="66" y="46" width="28" height="38" rx="5"/><path d="M94 55 H110 M94 75 H110"/><rect x="118" y="46" width="14" height="38" rx="4" stroke="#FFB77D"/><path d="M132 65 H162" stroke="#FFB77D"/><path d="M112 40 l-4 -8 M116 92 l4 8 M104 36 l-8 -4" stroke-dasharray="2 4"/></svg>'
+    plug:'<svg viewBox="0 0 180 130" fill="none" stroke="#FBF4E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><path d="M20 65 H66"/><rect x="66" y="46" width="28" height="38" rx="5"/><path d="M94 55 H110 M94 75 H110"/><rect x="118" y="46" width="14" height="38" rx="4" stroke="#FFB77D"/><path d="M132 65 H162" stroke="#FFB77D"/><path d="M112 40 l-4 -8 M116 92 l4 8 M104 36 l-8 -4" stroke-dasharray="2 4"/></svg>',
+    cap:'<svg viewBox="0 0 180 130" fill="none" stroke="#FBF4E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><path d="M90 24 L156 54 L90 84 L24 54 Z"/><path d="M52 68 V94 C66 110 114 110 128 94 V68"/><path d="M156 54 V92" stroke="#FFB77D"/><circle cx="156" cy="98" r="5" stroke="#FFB77D"/></svg>',
+    voice:'<svg viewBox="0 0 180 130" fill="none" stroke="#FBF4E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><rect x="34" y="18" width="30" height="54" rx="15"/><path d="M22 56 C22 98 76 98 76 56 M49 88 V110 M34 110 H64"/><path d="M98 52 V78 M112 38 V92 M126 26 V104 M140 44 V86 M154 56 V74" stroke="#FFB77D"/></svg>',
+    headset:'<svg viewBox="0 0 180 130" fill="none" stroke="#FBF4E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><path d="M38 44 H142 C150 44 154 50 154 58 V84 C154 92 150 98 142 98 H112 L98 84 H82 L68 98 H38 C30 98 26 92 26 84 V58 C26 50 30 44 38 44 Z"/><path d="M46 44 C54 14 126 14 134 44"/><circle cx="62" cy="68" r="10" stroke="#FFB77D"/><circle cx="118" cy="68" r="10" stroke="#FFB77D"/></svg>',
+    road:'<svg viewBox="0 0 180 130" fill="none" stroke="#FBF4E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><path d="M22 108 C62 108 52 74 88 74 C124 74 110 38 146 38"/><circle cx="22" cy="108" r="6"/><circle cx="66" cy="86" r="6"/><circle cx="112" cy="62" r="6"/><path d="M148 38 V10 L170 18 L148 27" stroke="#FFB77D"/></svg>',
+    blocks:'<svg viewBox="0 0 180 130" fill="none" stroke="#FBF4E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><rect x="26" y="76" width="38" height="36" rx="3"/><rect x="70" y="76" width="38" height="36" rx="3"/><rect x="114" y="76" width="38" height="36" rx="3"/><rect x="48" y="36" width="38" height="36" rx="3"/><rect x="94" y="30" width="38" height="36" rx="3" stroke="#FFB77D" transform="rotate(8 113 48)"/></svg>',
+    bulb:'<svg viewBox="0 0 180 130" fill="none" stroke="#FBF4E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><path d="M76 86 C76 74 58 68 58 46 C58 26 72 14 90 14 C108 14 122 26 122 46 C122 68 104 74 104 86 Z"/><path d="M78 96 H102 M82 106 H98"/><path d="M82 50 L90 58 L98 50 M90 58 V84" stroke="#FFB77D"/><path d="M36 46 H46 M134 46 H144 M46 16 L54 22 M134 16 L126 22"/></svg>',
+    shake:'<svg viewBox="0 0 180 130" fill="none" stroke="#FBF4E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><path d="M42 24 H118 L138 44 V112 H42 Z"/><path d="M118 24 V44 H138 M56 50 H104 M56 62 H122 M56 74 H112"/><path d="M58 98 C66 84 72 84 72 96 C78 84 86 88 84 98 C94 92 100 96 116 92" stroke="#FFB77D"/></svg>',
+    abacus:'<svg viewBox="0 0 180 130" fill="none" stroke="#FBF4E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><rect x="34" y="16" width="112" height="98" rx="6"/><path d="M34 40 H146 M34 65 H146 M34 90 H146"/><circle cx="52" cy="40" r="8"/><circle cx="70" cy="40" r="8"/><circle cx="128" cy="40" r="8"/><circle cx="52" cy="65" r="8"/><circle cx="110" cy="65" r="8" stroke="#FFB77D"/><circle cx="128" cy="65" r="8" stroke="#FFB77D"/><circle cx="52" cy="90" r="8"/><circle cx="70" cy="90" r="8"/><circle cx="88" cy="90" r="8"/></svg>',
+    flame:'<svg viewBox="0 0 180 130" fill="none" stroke="#FBF4E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><path d="M92 12 C96 36 124 48 124 80 C124 102 108 116 90 116 C70 116 56 102 56 82 C56 66 66 58 70 44 C78 50 80 56 80 62 C90 50 94 32 92 12 Z"/><path d="M90 112 C78 112 74 100 78 92 C82 84 90 82 90 70 C102 80 108 112 90 112 Z" stroke="#FFB77D"/></svg>',
+    board:'<svg viewBox="0 0 180 130" fill="none" stroke="#FBF4E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><rect x="54" y="14" width="100" height="62" rx="4"/><path d="M68 58 L88 40 L104 50 L136 28" stroke="#FFB77D"/><circle cx="32" cy="52" r="10"/><path d="M16 112 V88 C16 66 48 66 48 88 V112 M44 78 L62 64"/><path d="M76 112 C76 96 96 96 96 112 M112 112 C112 96 132 96 132 112"/></svg>',
+    ship:'<svg viewBox="0 0 180 130" fill="none" stroke="#FBF4E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><path d="M90 10 C112 28 114 60 106 88 H74 C66 60 68 28 90 10 Z"/><circle cx="90" cy="46" r="10"/><path d="M71 62 L52 84 V100 L74 88 M109 62 L128 84 V100 L106 88"/><path d="M82 96 V118 M90 96 V124 M98 96 V118" stroke="#FFB77D"/></svg>',
+    globe:'<svg viewBox="0 0 180 130" fill="none" stroke="#FBF4E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><circle cx="90" cy="65" r="50"/><path d="M40 65 H140 M90 15 C62 40 62 90 90 115 M90 15 C118 40 118 90 90 115"/><circle cx="66" cy="44" r="5" stroke="#FFB77D"/><circle cx="118" cy="52" r="5" stroke="#FFB77D"/><circle cx="84" cy="90" r="5" stroke="#FFB77D"/><path d="M66 44 L118 52 L84 90 Z" stroke="#FFB77D"/></svg>'
   };
   /* pen colors on paper: navy ink, red pen */
   function ink(s){ return rep(rep(rep(s,'#FBF4E5','#1E3A5F'),'#FFB77D','#C0573C'),'url(#rough)','url(#lbd-rough2)').replace(/stroke-width="(1.8|2)"/,'stroke-width="2.6"'); }
@@ -216,28 +230,69 @@
     {a:'proto', ico:'window', name:'100 School', big:'$0 &rarr; $1M+', lbl:'B2B pipeline · $200K+ closed', p:'A 20,000-learner consumer brand went B2B. Buyers include <b>BCG, Vanta and Ocado Retail</b>.', scrawl:'from a consumer product', mark:'circle'},
     {a:'gtm', ico:'ads', name:'Roo', big:'500+', lbl:'Ads, live in two weeks', p:'An ads agent for the VP of Marketing at a vet talent marketplace, posting to Facebook and Instagram to the team\'s parameters.', scrawl:'nothing ships unapproved', mark:'under'},
     {a:'gtm', ico:'growth', big:'$300K &rarr; $1.5M', lbl:'On track · one year', p:'A growth-stage company. <b>2 to 3x</b> impact at the year\'s biggest industry conference, then a strategic distribution partner.', scrawl:'5x, if it holds', mark:'under'},
-    {a:'proto', ico:'flow', name:'ReachAll AI', big:'Under 300ms', lbl:'Voice AI latency · 3x lower cost', p:'Built from zero by Vedansh, at 99.99% uptime. <b>Acquired by IKEA\'s parent company.</b>', scrawl:'most answer in 700ms+', mark:'under'},
+    {a:'proto', ico:'flow', name:'ReachAll AI', big:'Under 300ms', lbl:'Voice AI latency · 3x lower cost', p:'We built it from zero, at 99.99% uptime. <b>Acquired by IKEA\'s parent company.</b>', scrawl:'most answer in 700ms+', mark:'under'},
     {a:'know', ico:'check', big:'18 agents', lbl:'One daily list · our own setup', p:'We run on this ourselves. When 78% of agent output went unread, we fixed the review first.', scrawl:'honest numbers', mark:'circle'},
     {a:'gtm', ico:'calendar', big:'Week 1', lbl:'Meetings booked', p:'An <b>a16z-backed</b> insurtech\'s BDR was booking meetings by the end of the first week.', scrawl:'not month 3', mark:'circle'},
     {a:'proto', ico:'loop', big:'25%+', lbl:'Less founder and engineer back-and-forth', p:'A prototyping engine on the real codebase, so ideas arrive as working screens.', scrawl:'fewer meetings about meetings', mark:'under'},
     {a:'proto', ico:'plug', big:'LMS + agents', lbl:'Prototyped for a Microsoft partner', p:'Agents and integrations for a learning platform, shown working before the build.', scrawl:'demo, then decide', mark:'under'}
   ];
+  var SYSTEMS=[
+    {a:'know', ico:'brain', logo:'locust-walk.png', name:'Locust Walk', big:'58 skills', lbl:'On 8 connected data systems', p:'A <b>governed AI brain</b> for a global life science investment bank. Analysts pull comparables, deal prep and pipeline by asking in plain English.', scrawl:'sources and access governed', mark:'circle'},
+    {a:'gtm', ico:'ads', logo:'roo.png', name:'Roo', big:'500+ ads', lbl:'Shipped to Facebook and Instagram', p:'An autonomous ads agent for a veterinary staffing marketplace, with <b>hard spend caps, approval routing</b> and a full action log. The marketing team owns it.', scrawl:'runs daily, inside guardrails', mark:'circle'},
+    {a:'prod', ico:'voice', logo:'reachall.jpg', sq:1, name:'ReachAll AI', big:'&lt;300ms', lbl:'Latency, against a typical 700 to 800', p:'We built this voice AI platform at 3x lower cost and 99.99% uptime. It was <b>acquired by IKEA\'s parent company</b>.', scrawl:'built, then acquired', mark:'circle'},
+    {a:'gtm', ico:'mailwing', logo:'edstruments.png', name:'Edstruments', big:'1,500+', lbl:'Validated leads · ~1,000 emails a week', p:'A GTM agent, callable over MCP, that finds school-district finance contacts and drafts campaigns. <b>A person reviews and launches each one.</b>', scrawl:'first deal in progress', mark:'circle'},
+    {a:'prod', ico:'check', logo:'mindset-copilot.png', name:'Mindset CoPilot', big:'~80%', lbl:'Completion across nearly 500 educators', p:'As fractional product lead, we helped rebuild the product to <b>replace an external tool</b>, launching first with an early childhood literacy assessment.', scrawl:'launched on time', mark:'circle'},
+    {a:'prod', ico:'window', logo:'trustvet.png', name:'TrustVet', big:'&gt;25%', lbl:'Less founder-engineering back and forth', p:'An AI prototyping lab for a veterinary software company, live with the CEO, on their <b>existing codebase and design system</b>.', scrawl:'in their own demo environment', mark:'circle'},
+    {a:'prod', ico:'flow', logo:'cloudforce.png', name:'Cloudforce', big:'AI lab', lbl:'For rapid product prototyping', p:'With the CEO and CTO of a Microsoft partner serving government and higher ed, we prototyped <b>course-management and Canvas</b> capabilities that shaped the roadmap.', scrawl:'LMS agents, MCP, integrations', mark:'under'},
+    {a:'know', ico:'loop', logo:'lxd-mark.png', sq:1, name:'Learning By Design', big:'20+', lbl:'Skills, plugins and scheduled tasks', p:'Our own operating system: a <b>shared brain, orchestrator and review queue</b> behind our proposals, follow-ups, outreach, research and learning materials.', scrawl:'we run on what we build', mark:'circle'}
+  ];
+  var LEARNING=[
+    {a:'product', ico:'voice', logo:'cna-simulations.png', name:'CNA Simulations', big:'$850K', lbl:'Workforce grant we helped land', p:'As VP Product, we built AI translation and voice-over across <b>4 languages and 100,000+ words</b> to train nursing assistants, and ran an RFP for training partners across California.', scrawl:'voiced in four languages', mark:'circle'},
+    {a:'growth', ico:'growth', logo:'leanlab.png', sq:1, name:'LeanLab Education', big:'$250K', lbl:'Closed in 90 days', p:'Fractional business development for edtech efficacy research, as the <b>first sales hire who wasn\'t a founder</b>. Clients include Magic School and McGraw Hill.', scrawl:'then handed to a full-time hire', mark:'circle'},
+    {a:'product', ico:'headset', logo:'jff.png', name:'JFF', big:'4 projects', lbl:'AI, XR and talent strategy', p:'A <a href="https://www.jff.org/idea/use-cases-for-generative-ai-in-workforce-development/" target="_blank" rel="noopener">published report</a> on generative AI in workforce development, two use cases explored to incubate, an XR learning project, and a talent intelligence strategy for a higher ed client.', scrawl:'from research to XR', mark:'under'},
+    {a:'growth', ico:'abacus', logo:'xtramath.png', name:'XtraMath', big:'$200K', lbl:'In funding delivered', p:'We shaped an AI math concept, helped win a <b>NewSchools</b> grant, and opened doors in philanthropy and to Learning Commons and its knowledge graph.', scrawl:'concept, then capital', mark:'circle'},
+    {a:'product', ico:'shake', logo:'100-school.png', name:'100 School', big:'$0 &rarr; $200K+', lbl:'B2B enterprise revenue closed', p:'As they pivoted their AI upskilling product <b>from B2C to B2B</b>, we helped the CEO sharpen the strategy, get the right people in the right roles, and turn pilots into paid deals.', scrawl:'a new focus, a new business', mark:'circle'},
+    {a:'growth', ico:'mailwing', logo:'willow.png', name:'Willow Education', big:'50+', lbl:'Meetings from 500+ target accounts', p:'We built the B2B GTM engine for a K-12 career and college readiness company, with <b>2,000+ best-fit accounts</b> identified.', scrawl:'warm, personal outreach', mark:'circle'},
+    {a:'product', ico:'road', logo:'imagine-worldwide.png', name:'Imagine Worldwide', big:'5 years', lbl:'Of roadmap, informed by our research', p:'Product research and strategy for a K-12 edtech nonprofit, mapping AI products and partners across <b>4 countries in Africa</b>.', scrawl:'research first, then the roadmap', mark:'under'},
+    {a:'product', ico:'blocks', logo:'shine.png', h:52, name:'Shine Early Learning', big:'5 areas', lbl:'Researched for productization', p:'Product research for an early childhood organization, with a reusable framework for when to <b>build, buy or partner</b>.', scrawl:'expertise into products', mark:'under'},
+    {a:'product', ico:'bulb', logo:'diffusion.png', name:'Diffusion Venture Studio', big:'1 concept', lbl:'Still being pursued', p:'Early discovery that shaped a <b>dual enrollment</b> idea, plus a process for turning research and data into new concepts.', scrawl:'from insight to incubation', mark:'under'},
+    {a:'growth', ico:'flame', logo:'rekindle.png', name:'Rekindle Learning', big:'New CEO', lbl:'Hired to succeed the founder', p:'We helped a South African microlearning company focus on <b>top-down enterprise GTM</b> and its best-fit customer, then hire its next leader.', scrawl:'strategy, then succession', mark:'under'}
+  ];
+  var TRAINING=[
+    {a:'design', ico:'cap', logo:'general-assembly.png', sq:1, name:'General Assembly &times; Disney', big:'NPS 92', lbl:'All 12 women moved into product', p:'We co-taught and created content for a <b>6-week product cohort</b> for women reskilling from across Disney. Instructor rating: 4.92 out of 5.', scrawl:'12 for 12', mark:'circle'},
+    {a:'teach', ico:'globe', logo:'hibob.png', name:'HiBob', big:'150+', lbl:'People across live Gemini sessions', p:'Hands-on workshops for a global team, from <b>first prompt to deck, plan and working prototype</b>, with strong NPS and engagement.', scrawl:'one day, many time zones', mark:'circle'},
+    {a:'design', ico:'growth', logo:'promise-venture-studio.png', h:46, name:'Promise Venture Studio', big:'$100K+', lbl:'Raised by one founder afterward', p:'We supported founders in the <b>inaugural fund cohort</b>. One went on to raise more than $100K for their idea.', scrawl:'idea first, then funding', mark:'circle'},
+    {a:'teach', ico:'board', logo:'penn-gse.png', name:'Penn GSE', big:'3rd year', lbl:'Teaching the capstone', p:'In the part-time <b>executive master\'s in education entrepreneurship</b>, part of the University of Pennsylvania.', scrawl:'back every year', mark:'under'},
+    {a:'teach', ico:'ship', logo:'aspireship.png', name:'Aspireship', big:'10 leaders', lbl:'Nontechnical, in 4 weeks', p:'A hands-on AI cohort. <b>Two landed new jobs</b> along the way, and one built five skills and started a website in Claude Code.', scrawl:'skills, then agents', mark:'under'},
+    {a:'design', ico:'loop', logo:'transcend-network.png', name:'Transcend Network', big:'0 &rarr; 1', lbl:'Founders helped to product-market fit', p:'We supported founders in the program as they worked to find <b>product-market fit</b>.', scrawl:'test, learn, repeat', mark:'under'},
+    {a:'teach', ico:'window', logo:'springboard.png', h:56, name:'Springboard', big:'5 cohorts', lbl:'Taught live, for enterprise', p:'Beyond the agentic course we designed: <b>2 cohorts</b> of intermediate AI and <b>3 cohorts</b> of AI for programmers, about 6 weeks each.', scrawl:'nontechnical and technical', mark:'under'}
+  ];
+  /* one component, several card sets: data-proof="learning" picks the set */
+  var SETS={
+    '':{cards:PROOF, tabs:AKEYS.map(function(k){ return [k,AREAS[k].name,STAMP[k]]; }), auto:true},
+    systems:{cards:SYSTEMS, tabs:[['know','Knowledge and operations','Knowledge'],['gtm','GTM agents','GTM'],['prod','Products and prototyping','Product']]},
+    learning:{cards:LEARNING, tabs:[['product','Product and strategy','Product'],['growth','Growth and funding','Growth']]},
+    training:{cards:TRAINING, tabs:[['design','Programs we built','Program'],['teach','Where we teach','Teaching']]}
+  };
   var TILT=[-1.3,.9,-.6,1.2,-.9,.5,-1.5,1,-.4,.8];
 
   function mountProof(root){
+    var SET=SETS[root.getAttribute('data-proof')||'']||SETS[''], CARDS=SET.cards, STAMPS={};
+    SET.tabs.forEach(function(t){ STAMPS[t[0]]=t[2]; });
     var filter='all', touched=false, hovering=false, inView=false, raf=0;
     root.innerHTML='<div class="pf-row"><div class="pf-tabs" role="tablist" aria-label="Filter results"></div>'
       +'<div class="pf-nav"><span class="pf-count" aria-live="polite"></span><button type="button" class="pf-prev" aria-label="Previous result">&larr;</button><button type="button" class="pf-next" aria-label="Next result">&rarr;</button></div></div>'
       +'<div class="pf-track" tabindex="0" aria-label="Results, one row. Use the arrow keys to move."></div>';
     var tabs=root.querySelector('.pf-tabs'), track=root.querySelector('.pf-track'), count=root.querySelector('.pf-count');
-    tabs.innerHTML=[['all','All '+PROOF.length]].concat(AKEYS.map(function(k){ return [k,AREAS[k].name]; }))
+    tabs.innerHTML=[['all','All '+CARDS.length]].concat(SET.tabs)
       .map(function(t){ return '<button type="button" role="tab" data-f="'+t[0]+'">'+t[1]+'</button>'; }).join('');
 
     function card(c,i){
       return '<article class="pf-card" data-a="'+c.a+'" style="--r:'+TILT[i%TILT.length]+'deg">'
-        +'<span class="pf-tape" aria-hidden="true"></span><span class="pf-stamp">'+STAMP[c.a]+'</span>'
+        +'<span class="pf-tape" aria-hidden="true"></span><span class="pf-stamp">'+STAMPS[c.a]+'</span>'
         +'<div class="pf-ico" aria-hidden="true">'+ink(ICON[c.ico])+'</div>'
-        +(c.name?'<div class="pf-name">'+c.name+'</div>':'')
+        +(c.logo?'<img class="pf-logo'+(c.sq?' sq':'')+'" src="/assets/logos/'+c.logo+'"'+(c.h?' style="height:'+c.h+'px;margin:-8px 0 4px -4px"':'')+' alt="'+(c.sq?'':c.name)+'" onerror="this.outerHTML=\'<div class=pf-name>\'+this.alt+\'</div>\'">':'')
+        +(c.name&&(!c.logo||c.sq)?'<div class="pf-name">'+c.name+'</div>':'')
         +'<div class="pf-big">'+c.big+MARK[c.mark]+'</div>'
         +'<div class="pf-lbl">'+c.lbl+'</div><p>'+c.p+'</p>'
         +'<div class="pf-scrawl">&larr; '+c.scrawl+'</div></article>';
@@ -265,7 +320,7 @@
     function setFilter(k){
       filter=k;
       tabs.querySelectorAll('button').forEach(function(b){ var on=b.getAttribute('data-f')===k; b.classList.toggle('on',on); b.setAttribute('aria-selected',on); });
-      track.innerHTML=PROOF.filter(function(c){ return k==='all'||c.a===k; }).map(card).join('');
+      track.innerHTML=CARDS.filter(function(c){ return k==='all'||c.a===k; }).map(card).join('');
       target=null; track.scrollTo({left:0,behavior:'auto'}); measure();
       requestAnimationFrame(function(){ track.scrollTo({left:0,behavior:'auto'}); measure(); });
     }
@@ -277,11 +332,11 @@
     track.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){ e.preventDefault(); step(1,true); } if(e.key==='ArrowLeft'){ e.preventDefault(); step(-1,true); } });
     root.addEventListener('mouseenter',function(){ hovering=true; });
     root.addEventListener('mouseleave',function(){ hovering=false; });
-    document.addEventListener('lbd:area',function(e){ if(e.detail!==filter) setFilter(e.detail); });
+    if(SET.auto) document.addEventListener('lbd:area',function(e){ if(e.detail!==filter) setFilter(e.detail); });
     if(window.ResizeObserver) new ResizeObserver(measure).observe(track);
     if(window.IntersectionObserver) new IntersectionObserver(function(es){ es.forEach(function(e){ inView=e.isIntersecting; }); },{threshold:.5}).observe(track);
     /* moves over one card at a time until the visitor takes over */
-    if(!reduce) setInterval(function(){
+    if(SET.auto && !reduce) setInterval(function(){
       if(touched||hovering||!inView||document.hidden||track.scrollWidth<=track.clientWidth+4) return;
       step(1);
     },4500);
